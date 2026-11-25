@@ -339,3 +339,39 @@ section for external music data providers.
 ### Acceptance Criteria
 All seven verification tests must pass before
 proceeding to INC-09.
+
+## INC-09: Loading and Progress Indicators
+
+### Objective
+Provide visual feedback while song information
+and recommendations are being retrieved.
+
+### Requirements
+- Display a loading indicator during retrieval.
+- Display a descriptive loading message.
+- Disable the Discover button during retrieval.
+- Prevent duplicate submissions.
+- Hide the loading indicator when retrieval finishes.
+- Restore the Discover button after success or failure.
+- Preserve existing frontend functionality.
+
+### Constraints
+- Use vanilla JavaScript and CSS.
+- Use asynchronous request handling.
+- Use try/finally to restore the interface.
+- Provide accessible loading status.
+- Simulate network latency only for mock testing.
+
+### Verification Tests
+- T09-01: Loading indicator appears during retrieval.
+- T09-02: Loading message displays correctly.
+- T09-03: Discover button is disabled during retrieval.
+- T09-04: Duplicate submissions are prevented.
+- T09-05: Loading indicator disappears after success.
+- T09-06: Discover button is restored after success.
+- T09-07: Interface is restored after retrieval failure.
+- T09-08: Previous functionality remains intact.
+
+### Acceptance Criteria
+All eight verification tests must pass before
+proceeding to INC-10.

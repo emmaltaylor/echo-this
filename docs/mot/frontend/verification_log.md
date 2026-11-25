@@ -27,7 +27,7 @@ Unexecuted tests must not be counted as passing.
 | INC-06 | 10 | 10 | 0 | 100% | Green |
 | INC-07 | 9 | 9 | 0 | 100% | Green |
 | INC-08 | 7 | 7 | 0 | 100% | Green |
-| INC-09 | 0 | 0 | 0 | N/A | Pending |
+| INC-09 | 8 | 8 | 0 | 100% | Green |
 | INC-10 | 0 | 0 | 0 | N/A | Pending |
 | INC-11 | 0 | 0 | 0 | N/A | Pending |
 | INC-12 | 0 | 0 | 0 | N/A | Pending |
@@ -444,3 +444,52 @@ evidence/INC-08-external-link.png
 Song URLs currently reference fictional mock data.
 Actual provider attribution remains pending backend
 integration and confirmation of external APIs.
+
+## INC-09: Loading and Progress Indicators
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T09-01 | Loading indicator appears during retrieval | PASS |
+| T09-02 | Loading message displays correctly | PASS |
+| T09-03 | Discover button is disabled during retrieval | PASS |
+| T09-04 | Duplicate submissions are prevented | PASS |
+| T09-05 | Loading indicator disappears after success | PASS |
+| T09-06 | Discover button is restored after success | PASS |
+| T09-07 | Interface is restored after retrieval failure | PASS |
+| T09-08 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Simulated network latency.
+- Repeated submission testing.
+- Intentional retrieval failure using a nonexistent JSON file.
+- Visual inspection of loading state.
+- Regression testing.
+
+### Implementation Decisions
+- Centralized loading state in setLoading().
+- Used isLoading to prevent duplicate submissions.
+- Used try/finally to restore the interface.
+- Added an animated CSS spinner.
+- Added accessible loading status.
+- Included reduced-motion CSS support.
+- Simulated a two-second delay for mock testing.
+
+### Results
+- Tests passed: 8/8
+- Pass rate: 100%
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-09-loading-indicator.png
+evidence/INC-09-retrieval-failure.png
+
+### Limitations and Follow-up
+- Network latency is currently simulated.
+- Actual backend retrieval remains untested.
+- Previous results remain visible during a new search.
+- Error messages currently use browser alerts.
+- Stale results and error presentation will be
+  addressed in INC-10.

@@ -10,6 +10,7 @@
 "use strict";
 // Stores the original, unfiltered recommendations.
 let allRecommendations = [];
+let isLoading = false;
 /**
  * Validates a submitted song URL.
  */
@@ -28,6 +29,9 @@ function isValidUrl(value) {
  * Retrieves a local mock response.
  */
 async function fetchMockResponse(filename) {
+    // Simulate network latency for mock testing.
+    await new Promise(resolve => setTimeout(resolve, 2000));
+
     const response = await fetch(`mock/${filename}.json`);
 
     if (!response.ok) {
@@ -230,11 +234,29 @@ function enableFilters() {
     document.getElementById("clear-filters").disabled = false;
     document.getElementById("recommendation-limit").disabled = false;
 }
+
+function setLoading(loading) {
+    isLoading = loading;
+
+    const loadingStatus = document.getElementById("loading-status");
+    const submitButton = document.getElementById("submit-button");
+
+    loadingStatus.hidden = !loading;
+    submitButton.disabled = loading;
+
+    submitButton.textContent = loading
+        ? "Searching..."
+        : "Discover";
+}
 /**
  * Handles song form submission.
  */
 async function handleSongSubmission(event) {
     event.preventDefault();
+
+    if (isLoading) {
+        return;
+    }
 
     const songInput = document.getElementById("song-url");
     const songUrl = songInput.value.trim();
@@ -246,20 +268,27 @@ async function handleSongSubmission(event) {
 
     console.log("Submitted URL:", songUrl);
 
+    setLoading(true);
+
     try {
         const data = await fetchMockResponse("success");
 
         console.log("Mock response:", data);
+
         if (data.success) {
             allRecommendations = data.recommendations;
 
             renderSubmittedSong(data.submitted_song);
             enableFilters();
             clearFilters();
-}
+        }
+
     } catch (error) {
         console.error("Submission failed:", error);
         alert("Unable to retrieve song information.");
+
+    } finally {
+        setLoading(false);
     }
 }
 
