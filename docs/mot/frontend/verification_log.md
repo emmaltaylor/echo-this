@@ -26,7 +26,7 @@ Unexecuted tests must not be counted as passing.
 | INC-05 | 9 | 9 | 0 | 100% | Green |
 | INC-06 | 10 | 10 | 0 | 100% | Green |
 | INC-07 | 9 | 9 | 0 | 100% | Green |
-| INC-08 | 0 | 0 | 0 | N/A | Pending |
+| INC-08 | 7 | 7 | 0 | 100% | Green |
 | INC-09 | 0 | 0 | 0 | N/A | Pending |
 | INC-10 | 0 | 0 | 0 | N/A | Pending |
 | INC-11 | 0 | 0 | 0 | N/A | Pending |
@@ -400,3 +400,47 @@ evidence/INC-07-limit-enforcement.png
 The maximum limit of 50 remains provisional
 pending backend agreement.
 Limiting currently operates on local mock data.
+
+## INC-08: Song Links and API Attribution
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T08-01 | Recommended song titles are clickable | PASS |
+| T08-02 | Links correspond to JSON response | PASS |
+| T08-03 | Links open in a new tab | PASS |
+| T08-04 | Missing links are handled gracefully | PASS |
+| T08-05 | Unsafe URLs are rejected | PASS |
+| T08-06 | API attribution section displays | PASS |
+| T08-07 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- External link navigation testing.
+- Missing URL testing using null.
+- Unsafe URL testing using javascript:void(0).
+- Visual inspection of attribution section.
+- Regression testing.
+
+### Implementation Decisions
+- Song titles serve as clickable links.
+- Only HTTP and HTTPS URLs are permitted.
+- External links use noopener and noreferrer.
+- Invalid or missing URLs display as plain text.
+- API attribution currently identifies demonstration data.
+- Added keyboard focus styling for accessibility.
+
+### Results
+- Tests passed: 7/7
+- Pass rate: 100%
+- Defects identified: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-08-external-link.png
+
+### Limitations
+Song URLs currently reference fictional mock data.
+Actual provider attribution remains pending backend
+integration and confirmation of external APIs.

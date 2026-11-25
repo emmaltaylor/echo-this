@@ -305,3 +305,37 @@ recommendations and view the current result count.
 ### Acceptance Criteria
 All nine verification tests must pass before
 proceeding to INC-08.
+
+## INC-08: Song Links and API Attribution
+
+### Objective
+Provide clickable song links and an attribution
+section for external music data providers.
+
+### Requirements
+- Make recommended song titles clickable.
+- Open song links in a new browser tab.
+- Validate URLs before creating links.
+- Handle missing or invalid song links gracefully.
+- Provide a clearly labeled API attribution section.
+- Preserve existing recommendation functionality.
+
+### Constraints
+- Use vanilla JavaScript and CSS.
+- Allow only HTTP and HTTPS links.
+- Use secure external link attributes.
+- Do not expose API credentials.
+- Do not claim attribution to unconfirmed providers.
+
+### Verification Tests
+- T08-01: Recommended song titles are clickable.
+- T08-02: Links correspond to the JSON response.
+- T08-03: Links open in a new tab.
+- T08-04: Missing links are handled gracefully.
+- T08-05: Unsafe URLs are rejected.
+- T08-06: API attribution section displays.
+- T08-07: Previous functionality remains intact.
+
+### Acceptance Criteria
+All seven verification tests must pass before
+proceeding to INC-09.

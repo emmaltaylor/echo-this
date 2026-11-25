@@ -103,7 +103,20 @@ function renderRecommendations(recommendations) {
         card.className = "recommendation-card";
 
         const title = document.createElement("h3");
-        title.textContent = song.title;
+
+        if (song.url && isValidUrl(song.url)) {
+            const link = document.createElement("a");
+
+            link.href = song.url;
+            link.textContent = song.title;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.className = "song-link";
+
+            title.appendChild(link);
+        } else {
+            title.textContent = song.title;
+        }
 
         const artist = document.createElement("p");
         artist.className = "recommendation-artist";

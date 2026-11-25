@@ -320,3 +320,33 @@ input[type="checkbox"] {
 .result-count:empty {
     display: none;
 }
+
+/* External song links */
+
+.song-link {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.song-link:hover {
+    color: var(--primary-hover);
+    text-decoration: underline;
+}
+
+.song-link:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+/* API attribution */
+
+#api-credits {
+    margin-top: 16px;
+    font-size: 0.8rem;
+}
+
+#api-credits h3 {
+    font-size: 0.9rem;
+    margin-bottom: 4px;
+}
