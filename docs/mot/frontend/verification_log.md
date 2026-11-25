@@ -559,3 +559,66 @@ during backend integration.
 
 The temporary query parameter testing mechanism was
 removed after verification.
+
+## Automated JavaScript Unit Testing
+
+Date: November 25, 2026
+
+### Testing Environment
+- Microsoft Edge browser
+- Python local HTTP server
+- Custom JavaScript test runner
+- No external testing dependencies
+
+### Test Results
+
+| Function | Tests | Passed | Failed |
+|---|---|---|---|
+| isValidUrl() | 7 | 7 | 0 |
+| filterRecommendations() | 10 | 10 | 0 |
+| limitRecommendations() | 8 | 8 | 0 |
+| getErrorMessage() | 8 | 8 | 0 |
+| Total | 33 | 33 | 0 |
+
+### Verification Approach
+- Normal input testing.
+- Invalid input testing.
+- Boundary and edge case testing.
+- Multiple-filter AND logic testing.
+- Data preservation testing.
+- Recommendation ordering testing.
+- Error code mapping testing.
+- Unsafe URL testing.
+
+### Implementation Decisions
+Node.js was unavailable in the development environment.
+A lightweight browser-based automated testing framework
+was implemented instead.
+
+The test suite directly executes functions from app.js
+rather than duplicating application logic.
+
+Application initialization was guarded to allow app.js
+to load independently on the testing page.
+
+### Running the Tests
+1. Start the local HTTP server from the repository root:
+   python -m http.server 8000 --directory frontend
+2. Navigate to:
+   http://localhost:8000/tests/test.html
+3. Tests execute automatically.
+
+### Results
+- Tests passed: 33/33
+- Pass rate: 100%
+- Failed tests: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/frontend-unit-tests.png
+
+### Limitations
+Automated tests cover core frontend logic.
+DOM behavior is primarily verified through manual tests.
+Live backend integration and end-to-end acceptance
+testing remain pending.

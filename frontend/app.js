@@ -418,4 +418,8 @@ function initializeApp() {
     console.log("Echo This frontend initialized.");
 }
 
-document.addEventListener("DOMContentLoaded", initializeApp);
+document.addEventListener("DOMContentLoaded", function() {
+    if (document.getElementById("song-form")) {
+        initializeApp();
+    }
+});

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Echo This - Unit Tests</title>
+
+    <style>
+        body {
+            background: #121212;
+            color: #ffffff;
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #1ed760;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+
+        .test-result {
+            background: #1e1e1e;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+        }
+
+        .pass {
+            color: #1ed760;
+            border-left: 4px solid #1ed760;
+        }
+
+        .fail {
+            color: #f87171;
+            border-left: 4px solid #f87171;
+        }
+
+        #summary {
+            background: #1e1e1e;
+            padding: 20px;
+            margin-top: 25px;
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+    </style>
+
+    <script src="../app.js" defer></script>
+    <script src="app.test.js" defer></script>
+</head>
+
+<body>
+
+    <h1>Echo This - JavaScript Unit Tests</h1>
+
+    <p>
+        Automated verification of frontend application logic.
+    </p>
+
+    <div id="test-results"></div>
+
+    <div id="summary">
+        Waiting for tests...
+    </div>
+
+</body>
+
+</html>
