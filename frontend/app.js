@@ -35,7 +35,41 @@ async function fetchMockResponse(filename) {
 
     return await response.json();
 }
+/**
+ * Displays the identified song information.
+ */
+function renderSubmittedSong(song) {
+    const container = document.getElementById("song-information");
 
+    container.replaceChildren();
+    container.classList.remove("placeholder");
+
+    const title = document.createElement("strong");
+    title.textContent = song.title;
+
+    const artist = document.createElement("span");
+    artist.textContent = `Artist: ${song.artist}`;
+
+    const bpm = document.createElement("span");
+    bpm.textContent = `BPM: ${song.bpm ?? "Unavailable"}`;
+
+    const producers = document.createElement("span");
+    producers.textContent = `Producer(s): ${
+        song.producers?.length
+            ? song.producers.join(", ")
+            : "Unavailable"
+    }`;
+
+    container.append(
+        title,
+        document.createElement("br"),
+        artist,
+        document.createElement("br"),
+        bpm,
+        document.createElement("br"),
+        producers
+    );
+}
 /**
  * Handles song form submission.
  */
@@ -56,6 +90,9 @@ async function handleSongSubmission(event) {
         const data = await fetchMockResponse("success");
 
         console.log("Mock response:", data);
+        if (data.success) {
+            renderSubmittedSong(data.submitted_song);
+        }
     } catch (error) {
         console.error("Submission failed:", error);
         alert("Unable to retrieve song information.");

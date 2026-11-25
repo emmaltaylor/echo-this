@@ -22,7 +22,7 @@ Unexecuted tests must not be counted as passing.
 | INC-01 | 6 | 6 | 0 | 100% | Green |
 | INC-02 | 8 | 8 | 0 | 100% | Green |
 | INC-03 | 7 | 7 | 0 | 100% | Green |
-| INC-04 | 0 | 0 | 0 | N/A | Pending |
+| INC-04 | 7 | 7 | 0 | 100% | Green |
 | INC-05 | 0 | 0 | 0 | N/A | Pending |
 | INC-06 | 0 | 0 | 0 | N/A | Pending |
 | INC-07 | 0 | 0 | 0 | N/A | Pending |
@@ -205,3 +205,43 @@ No application code changes were required.
 All valid HTTP/HTTPS URLs currently retrieve the
 same fictional mock response. Live song identification
 and supported service validation are not implemented.
+
+## INC-04: Display Submitted Song Information
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T04-01 | Song title displays correctly | PASS |
+| T04-02 | Artist displays correctly | PASS |
+| T04-03 | BPM displays correctly | PASS |
+| T04-04 | Producer information displays correctly | PASS |
+| T04-05 | Missing metadata is handled gracefully | PASS |
+| T04-06 | Repeated submissions do not duplicate content | PASS |
+| T04-07 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Visual inspection of submitted song information.
+- Repeated submission testing.
+- Missing metadata testing using partial.json.
+- Regression testing using success.json.
+
+### Implementation Decisions
+- Created a separate renderSubmittedSong() function.
+- Used textContent for safe DOM manipulation.
+- Used replaceChildren() to prevent duplicate content.
+- Displayed "Unavailable" for missing metadata.
+
+### Results
+- Tests passed: 7/7
+- Pass rate: 100%
+- Defects identified: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-04-submitted-song-display.png
+
+### Limitations
+Song information is retrieved from fictional mock
+data rather than live music APIs.

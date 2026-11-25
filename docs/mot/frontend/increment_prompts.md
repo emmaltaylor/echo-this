@@ -158,3 +158,36 @@ local mock JSON responses.
 ### Acceptance Criteria
 All seven verification tests must pass before
 proceeding to INC-04.
+
+## INC-04: Display Submitted Song Information
+
+### Objective
+Display identified song information using the
+submitted_song object from the JSON response.
+
+### Requirements
+- Display song title and artist.
+- Display BPM and producer information.
+- Handle missing metadata gracefully.
+- Replace placeholder content after submission.
+- Replace previous results on repeated submissions.
+
+### Constraints
+- Use vanilla JavaScript.
+- Keep rendering logic in a separate function.
+- Follow the proposed JSON contract.
+- Preserve existing submission functionality.
+- Use safe DOM manipulation.
+
+### Verification Tests
+- T04-01: Song title displays correctly.
+- T04-02: Artist displays correctly.
+- T04-03: BPM displays correctly.
+- T04-04: Producer information displays correctly.
+- T04-05: Missing metadata is handled gracefully.
+- T04-06: Repeated submissions do not duplicate content.
+- T04-07: Previous functionality remains intact.
+
+### Acceptance Criteria
+All seven verification tests must pass before
+proceeding to INC-05.
