@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo This | Music Discovery</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+
+    <header class="site-header">
+        <h1>♫ Echo This</h1>
+        <p>Discover music that resonates with you.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Song submission -->
+        <section class="panel search-panel">
+            <h2>Find Your Next Favorite Song</h2>
+            <p>Paste a song link to discover related music.</p>
+
+            <form id="song-form">
+                <label for="song-url">Song URL</label>
+
+                <div class="input-group">
+                    <input
+                        type="url"
+                        id="song-url"
+                        name="song-url"
+                        placeholder="Paste a song link here..."
+                        required
+                    >
+                    <button type="submit" id="submit-button">
+                        Discover
+                    </button>
+                </div>
+            </form>
+
+            <p class="helper-text">
+                Planned services: Spotify, YouTube,
+                Apple Music and more.
+            </p>
+        </section>
+
+        <!-- Identified song -->
+        <section class="panel" id="submitted-song">
+            <h2>Your Song</h2>
+            <p id="song-information" class="placeholder">
+                Your submitted song will appear here.
+            </p>
+        </section>
+
+        <!-- Recommendation filters -->
+        <section class="panel" id="filter-panel">
+            <h2>Filter Recommendations</h2>
+
+            <div class="filter-options">
+                <label class="filter-option">
+                    <input type="checkbox" value="producer" disabled>
+                    Producer Match
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="bpm" disabled>
+                    BPM Match
+                </label>
+
+                <label class="filter-option">
+                    <input type="checkbox" value="playlist" disabled>
+                    Playlist Match
+                </label>
+
+                <button
+                    type="button"
+                    id="clear-filters"
+                    class="secondary-button"
+                    disabled
+                >
+                    Clear All
+                </button>
+            </div>
+        </section>
+
+        <!-- Recommendation results -->
+        <section class="panel" id="results-section">
+            <h2>Recommendations</h2>
+
+            <div id="recommendation-list">
+                <p class="placeholder">
+                    Submit a song to discover recommendations.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Echo This &copy; 2026</p>
+        <p>A music discovery project.</p>
+
+        <div id="api-credits">
+            <!-- API attribution will be added later. -->
+        </div>
+    </footer>
+
+</body>
+</html>
