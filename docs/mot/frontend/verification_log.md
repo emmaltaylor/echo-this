@@ -23,7 +23,7 @@ Unexecuted tests must not be counted as passing.
 | INC-02 | 8 | 8 | 0 | 100% | Green |
 | INC-03 | 7 | 7 | 0 | 100% | Green |
 | INC-04 | 7 | 7 | 0 | 100% | Green |
-| INC-05 | 0 | 0 | 0 | N/A | Pending |
+| INC-05 | 9 | 9 | 0 | 100% | Green |
 | INC-06 | 0 | 0 | 0 | N/A | Pending |
 | INC-07 | 0 | 0 | 0 | N/A | Pending |
 | INC-08 | 0 | 0 | 0 | N/A | Pending |
@@ -245,3 +245,63 @@ evidence/INC-04-submitted-song-display.png
 ### Limitations
 Song information is retrieved from fictional mock
 data rather than live music APIs.
+
+## INC-05: Display Recommendations and Match Tags
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T05-01 | All three mock recommendations display | PASS |
+| T05-02 | Song titles and artists are correct | PASS |
+| T05-03 | Match tags correspond to JSON data | PASS |
+| T05-04 | Match types are visually distinguishable | PASS (after retest) |
+| T05-05 | Recommendation order is preserved | PASS |
+| T05-06 | Repeated submissions do not duplicate results | PASS |
+| T05-07 | Empty recommendations are handled gracefully | PASS |
+| T05-08 | Partial data displays only supported match tags | PASS |
+| T05-09 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Visual comparison against mock JSON data.
+- Repeated submission testing.
+- Empty and partial response testing.
+- Regression testing.
+
+### Troubleshooting
+During initial testing, recommendation cards and
+match tags appeared without their intended CSS styling.
+
+T05-04 initially failed.
+
+The CSS file was checked, and the page was refreshed.
+Subsequent testing confirmed that the card styling
+and colored match tags displayed correctly.
+
+The exact cause was not conclusively identified.
+T05-04 passed upon retesting.
+
+### Implementation Decisions
+- Created a separate renderRecommendations() function.
+- Used safe DOM manipulation with textContent.
+- Used green for producer matches.
+- Used blue for BPM matches.
+- Used purple for playlist matches.
+- Preserved the recommendation order.
+- Displayed only recognized match tags.
+
+### Results
+- Tests passed: 9/9
+- Final pass rate: 100%
+- Initial failed tests: 1
+- Outstanding defects: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-05-recommendation-cards.png
+
+### Limitations
+Recommendations currently use fictional mock data.
+Filtering and clickable song links are not yet
+implemented.

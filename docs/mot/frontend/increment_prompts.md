@@ -191,3 +191,40 @@ submitted_song object from the JSON response.
 ### Acceptance Criteria
 All seven verification tests must pass before
 proceeding to INC-05.
+
+## INC-05: Display Recommendations and Match Tags
+
+### Objective
+Dynamically display recommended songs and their
+associated match tags using the JSON response.
+
+### Requirements
+- Display each recommended song's title and artist.
+- Display all associated match tags.
+- Visually distinguish each match type.
+- Preserve the recommendation order from the backend.
+- Prevent duplicate results on repeated submissions.
+- Handle an empty recommendations array.
+
+### Constraints
+- Use vanilla JavaScript and CSS.
+- Keep recommendation rendering in a separate function.
+- Use safe DOM manipulation.
+- Follow the proposed JSON contract.
+- Do not generate unsupported match tags.
+- Preserve existing functionality.
+
+### Verification Tests
+- T05-01: All three mock recommendations display.
+- T05-02: Song titles and artists are correct.
+- T05-03: Match tags correspond to the JSON data.
+- T05-04: Match types are visually distinguishable.
+- T05-05: Recommendation order is preserved.
+- T05-06: Repeated submissions do not duplicate results.
+- T05-07: Empty recommendations are handled gracefully.
+- T05-08: Partial data displays only supported match tags.
+- T05-09: Previous functionality remains intact.
+
+### Acceptance Criteria
+All nine verification tests must pass before
+proceeding to INC-06.

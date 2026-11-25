@@ -71,6 +71,63 @@ function renderSubmittedSong(song) {
     );
 }
 /**
+ * Displays recommended songs and their match tags.
+ */
+function renderRecommendations(recommendations) {
+    const container = document.getElementById(
+        "recommendation-list"
+    );
+
+    container.replaceChildren();
+
+    if (recommendations.length === 0) {
+        const message = document.createElement("p");
+        message.className = "placeholder";
+        message.textContent = "No recommendations found.";
+
+        container.appendChild(message);
+        return;
+    }
+
+    const tagLabels = {
+        producer: "Producer Match",
+        bpm: "BPM Match",
+        playlist: "Playlist Match"
+    };
+
+    recommendations.forEach(function (recommendation) {
+        const song = recommendation.song;
+
+        const card = document.createElement("article");
+        card.className = "recommendation-card";
+
+        const title = document.createElement("h3");
+        title.textContent = song.title;
+
+        const artist = document.createElement("p");
+        artist.className = "recommendation-artist";
+        artist.textContent = song.artist;
+
+        const tags = document.createElement("div");
+        tags.className = "match-tags";
+
+        recommendation.match_tags.forEach(function (match) {
+            if (!Object.hasOwn(tagLabels, match)) {
+                return;
+            }
+
+            const tag = document.createElement("span");
+            tag.className = `match-tag match-${match}`;
+            tag.textContent = tagLabels[match];
+
+            tags.appendChild(tag);
+        });
+
+        card.append(title, artist, tags);
+        container.appendChild(card);
+    });
+}
+/**
  * Handles song form submission.
  */
 async function handleSongSubmission(event) {
@@ -92,6 +149,7 @@ async function handleSongSubmission(event) {
         console.log("Mock response:", data);
         if (data.success) {
             renderSubmittedSong(data.submitted_song);
+            renderRecommendations(data.recommendations);
         }
     } catch (error) {
         console.error("Submission failed:", error);
