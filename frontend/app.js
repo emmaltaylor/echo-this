@@ -139,7 +139,27 @@ function filterRecommendations(recommendations, selectedFilters) {
         });
     });
 }
+/**
+ * Limits recommendations to the requested maximum.
+ */
+function limitRecommendations(recommendations, limit) {
+    return recommendations.slice(0, limit);
+}
 
+/**
+ * Displays the number of visible recommendations.
+ */
+function updateRecommendationCount(count) {
+    const container = document.getElementById(
+        "recommendation-count"
+    );
+
+    const label = count === 1
+        ? "recommendation"
+        : "recommendations";
+
+    container.textContent = `Showing ${count} ${label}`;
+}
 /**
  * Applies the currently selected filters.
  */
@@ -152,12 +172,19 @@ function applyFilters() {
         return checkbox.value;
     });
 
+    const limit = Number(
+        document.getElementById("recommendation-limit").value
+    );
+
     const filtered = filterRecommendations(
         allRecommendations,
         selectedFilters
     );
 
-    renderRecommendations(filtered);
+    const limited = limitRecommendations(filtered, limit);
+
+    renderRecommendations(limited);
+    updateRecommendationCount(limited.length);
 }
 
 /**
@@ -188,6 +215,7 @@ function enableFilters() {
     });
 
     document.getElementById("clear-filters").disabled = false;
+    document.getElementById("recommendation-limit").disabled = false;
 }
 /**
  * Handles song form submission.
@@ -240,6 +268,9 @@ function initializeApp() {
 
     document.getElementById("clear-filters")
         .addEventListener("click", clearFilters);
+
+    document.getElementById("recommendation-limit")
+    .addEventListener("change", applyFilters);
 
     console.log("Echo This frontend initialized.");
 }

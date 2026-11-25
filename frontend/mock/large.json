@@ -1,0 +1,976 @@
+{
+    "success": true,
+    "submitted_song": {
+        "id": "song-001",
+        "title": "Midnight Echo",
+        "artist": "Luna Waves",
+        "url": "https://example.com/song-001",
+        "bpm": 120,
+        "producers": [
+            "Alex Rivers"
+        ]
+    },
+    "recommendations": [
+        {
+            "song": {
+                "id": "test-song-001",
+                "title": "Test Song 001",
+                "artist": "Test Artist 1",
+                "url": "https://example.com/test-song-1",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-002",
+                "title": "Test Song 002",
+                "artist": "Test Artist 2",
+                "url": "https://example.com/test-song-2",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-003",
+                "title": "Test Song 003",
+                "artist": "Test Artist 3",
+                "url": "https://example.com/test-song-3",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-004",
+                "title": "Test Song 004",
+                "artist": "Test Artist 4",
+                "url": "https://example.com/test-song-4",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-005",
+                "title": "Test Song 005",
+                "artist": "Test Artist 5",
+                "url": "https://example.com/test-song-5",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-006",
+                "title": "Test Song 006",
+                "artist": "Test Artist 6",
+                "url": "https://example.com/test-song-6",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-007",
+                "title": "Test Song 007",
+                "artist": "Test Artist 7",
+                "url": "https://example.com/test-song-7",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-008",
+                "title": "Test Song 008",
+                "artist": "Test Artist 8",
+                "url": "https://example.com/test-song-8",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-009",
+                "title": "Test Song 009",
+                "artist": "Test Artist 9",
+                "url": "https://example.com/test-song-9",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-010",
+                "title": "Test Song 010",
+                "artist": "Test Artist 10",
+                "url": "https://example.com/test-song-10",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-011",
+                "title": "Test Song 011",
+                "artist": "Test Artist 11",
+                "url": "https://example.com/test-song-11",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-012",
+                "title": "Test Song 012",
+                "artist": "Test Artist 12",
+                "url": "https://example.com/test-song-12",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-013",
+                "title": "Test Song 013",
+                "artist": "Test Artist 13",
+                "url": "https://example.com/test-song-13",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-014",
+                "title": "Test Song 014",
+                "artist": "Test Artist 14",
+                "url": "https://example.com/test-song-14",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-015",
+                "title": "Test Song 015",
+                "artist": "Test Artist 15",
+                "url": "https://example.com/test-song-15",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-016",
+                "title": "Test Song 016",
+                "artist": "Test Artist 16",
+                "url": "https://example.com/test-song-16",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-017",
+                "title": "Test Song 017",
+                "artist": "Test Artist 17",
+                "url": "https://example.com/test-song-17",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-018",
+                "title": "Test Song 018",
+                "artist": "Test Artist 18",
+                "url": "https://example.com/test-song-18",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-019",
+                "title": "Test Song 019",
+                "artist": "Test Artist 19",
+                "url": "https://example.com/test-song-19",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-020",
+                "title": "Test Song 020",
+                "artist": "Test Artist 20",
+                "url": "https://example.com/test-song-20",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-021",
+                "title": "Test Song 021",
+                "artist": "Test Artist 21",
+                "url": "https://example.com/test-song-21",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-022",
+                "title": "Test Song 022",
+                "artist": "Test Artist 22",
+                "url": "https://example.com/test-song-22",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-023",
+                "title": "Test Song 023",
+                "artist": "Test Artist 23",
+                "url": "https://example.com/test-song-23",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-024",
+                "title": "Test Song 024",
+                "artist": "Test Artist 24",
+                "url": "https://example.com/test-song-24",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-025",
+                "title": "Test Song 025",
+                "artist": "Test Artist 25",
+                "url": "https://example.com/test-song-25",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-026",
+                "title": "Test Song 026",
+                "artist": "Test Artist 26",
+                "url": "https://example.com/test-song-26",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-027",
+                "title": "Test Song 027",
+                "artist": "Test Artist 27",
+                "url": "https://example.com/test-song-27",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-028",
+                "title": "Test Song 028",
+                "artist": "Test Artist 28",
+                "url": "https://example.com/test-song-28",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-029",
+                "title": "Test Song 029",
+                "artist": "Test Artist 29",
+                "url": "https://example.com/test-song-29",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-030",
+                "title": "Test Song 030",
+                "artist": "Test Artist 30",
+                "url": "https://example.com/test-song-30",
+                "bpm": 120,
+                "producers": [
+                    "Alex Rivers"
+                ]
+            },
+            "match_tags": [
+                "producer",
+                "bpm"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-031",
+                "title": "Test Song 031",
+                "artist": "Test Artist 31",
+                "url": "https://example.com/test-song-31",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-032",
+                "title": "Test Song 032",
+                "artist": "Test Artist 32",
+                "url": "https://example.com/test-song-32",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-033",
+                "title": "Test Song 033",
+                "artist": "Test Artist 33",
+                "url": "https://example.com/test-song-33",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-034",
+                "title": "Test Song 034",
+                "artist": "Test Artist 34",
+                "url": "https://example.com/test-song-34",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-035",
+                "title": "Test Song 035",
+                "artist": "Test Artist 35",
+                "url": "https://example.com/test-song-35",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-036",
+                "title": "Test Song 036",
+                "artist": "Test Artist 36",
+                "url": "https://example.com/test-song-36",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-037",
+                "title": "Test Song 037",
+                "artist": "Test Artist 37",
+                "url": "https://example.com/test-song-37",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-038",
+                "title": "Test Song 038",
+                "artist": "Test Artist 38",
+                "url": "https://example.com/test-song-38",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-039",
+                "title": "Test Song 039",
+                "artist": "Test Artist 39",
+                "url": "https://example.com/test-song-39",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-040",
+                "title": "Test Song 040",
+                "artist": "Test Artist 40",
+                "url": "https://example.com/test-song-40",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-041",
+                "title": "Test Song 041",
+                "artist": "Test Artist 41",
+                "url": "https://example.com/test-song-41",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-042",
+                "title": "Test Song 042",
+                "artist": "Test Artist 42",
+                "url": "https://example.com/test-song-42",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-043",
+                "title": "Test Song 043",
+                "artist": "Test Artist 43",
+                "url": "https://example.com/test-song-43",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-044",
+                "title": "Test Song 044",
+                "artist": "Test Artist 44",
+                "url": "https://example.com/test-song-44",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-045",
+                "title": "Test Song 045",
+                "artist": "Test Artist 45",
+                "url": "https://example.com/test-song-45",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-046",
+                "title": "Test Song 046",
+                "artist": "Test Artist 46",
+                "url": "https://example.com/test-song-46",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-047",
+                "title": "Test Song 047",
+                "artist": "Test Artist 47",
+                "url": "https://example.com/test-song-47",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-048",
+                "title": "Test Song 048",
+                "artist": "Test Artist 48",
+                "url": "https://example.com/test-song-48",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-049",
+                "title": "Test Song 049",
+                "artist": "Test Artist 49",
+                "url": "https://example.com/test-song-49",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-050",
+                "title": "Test Song 050",
+                "artist": "Test Artist 50",
+                "url": "https://example.com/test-song-50",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-051",
+                "title": "Test Song 051",
+                "artist": "Test Artist 51",
+                "url": "https://example.com/test-song-51",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-052",
+                "title": "Test Song 052",
+                "artist": "Test Artist 52",
+                "url": "https://example.com/test-song-52",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-053",
+                "title": "Test Song 053",
+                "artist": "Test Artist 53",
+                "url": "https://example.com/test-song-53",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-054",
+                "title": "Test Song 054",
+                "artist": "Test Artist 54",
+                "url": "https://example.com/test-song-54",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-055",
+                "title": "Test Song 055",
+                "artist": "Test Artist 55",
+                "url": "https://example.com/test-song-55",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-056",
+                "title": "Test Song 056",
+                "artist": "Test Artist 56",
+                "url": "https://example.com/test-song-56",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-057",
+                "title": "Test Song 057",
+                "artist": "Test Artist 57",
+                "url": "https://example.com/test-song-57",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-058",
+                "title": "Test Song 058",
+                "artist": "Test Artist 58",
+                "url": "https://example.com/test-song-58",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-059",
+                "title": "Test Song 059",
+                "artist": "Test Artist 59",
+                "url": "https://example.com/test-song-59",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        },
+        {
+            "song": {
+                "id": "test-song-060",
+                "title": "Test Song 060",
+                "artist": "Test Artist 60",
+                "url": "https://example.com/test-song-60",
+                "bpm": 120,
+                "producers": [
+                    "Jordan Lane"
+                ]
+            },
+            "match_tags": [
+                "bpm",
+                "playlist"
+            ]
+        }
+    ],
+    "warnings": []
+}

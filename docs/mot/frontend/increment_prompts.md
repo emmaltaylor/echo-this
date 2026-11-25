@@ -267,3 +267,41 @@ BPM, and playlist match types.
 ### Acceptance Criteria
 All ten verification tests must pass before
 proceeding to INC-07.
+
+## INC-07: Recommendation Count
+
+### Objective
+Allow users to control the maximum number of
+recommendations and view the current result count.
+
+### Requirements
+- Provide a recommendation limit selector.
+- Default to 20 recommendations.
+- Support provisional limits of 10, 20, 30, and 50.
+- Apply the limit after filtering.
+- Preserve the original recommendation order.
+- Display the number of visible recommendations.
+- Update the count when filters or limits change.
+- Display a count of zero when no results exist.
+
+### Constraints
+- Use HTML, CSS, and vanilla JavaScript.
+- Preserve the original recommendation data.
+- Keep limit logic separate from rendering.
+- Preserve existing functionality.
+- Maximum limit is provisional pending backend agreement.
+
+### Verification Tests
+- T07-01: Limit selector defaults to 20.
+- T07-02: All supported limits are selectable.
+- T07-03: Recommendations respect the selected limit.
+- T07-04: Result count displays correctly.
+- T07-05: Filtering updates the result count.
+- T07-06: Clear All restores the correct count.
+- T07-07: Empty results display a count of zero.
+- T07-08: Filtering occurs before limiting.
+- T07-09: Previous functionality remains intact.
+
+### Acceptance Criteria
+All nine verification tests must pass before
+proceeding to INC-08.

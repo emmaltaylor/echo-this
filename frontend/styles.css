@@ -274,3 +274,49 @@ input[type="checkbox"] {
     background-color: #402c52;
     color: #d8b4fe;
 }
+
+/* Recommendation limit and result count */
+
+.limit-control {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.limit-control label {
+    font-weight: bold;
+}
+
+.limit-control select {
+    background-color: var(--input-background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.limit-control select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.limit-control select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.result-count {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin: 0 0 16px;
+}
+
+.result-count:empty {
+    display: none;
+}

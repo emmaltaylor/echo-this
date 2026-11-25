@@ -81,11 +81,32 @@
                     Clear All
                 </button>
             </div>
+
+            <!-- Recommendation limit -->
+            <div class="limit-control">
+                <label for="recommendation-limit">
+                    Maximum recommendations
+                </label>
+
+                <select id="recommendation-limit" disabled>
+                    <option value="10">10</option>
+                    <option value="20" selected>20</option>
+                    <option value="30">30</option>
+                    <option value="50">50</option>
+                </select>
+            </div>
         </section>
 
         <!-- Recommendation results -->
         <section class="panel" id="results-section">
             <h2>Recommendations</h2>
+
+            <!-- Visible recommendation count -->
+            <p
+                id="recommendation-count"
+                class="result-count"
+                aria-live="polite"
+            ></p>
 
             <div id="recommendation-list">
                 <p class="placeholder">

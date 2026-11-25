@@ -25,7 +25,7 @@ Unexecuted tests must not be counted as passing.
 | INC-04 | 7 | 7 | 0 | 100% | Green |
 | INC-05 | 9 | 9 | 0 | 100% | Green |
 | INC-06 | 10 | 10 | 0 | 100% | Green |
-| INC-07 | 0 | 0 | 0 | N/A | Pending |
+| INC-07 | 9 | 9 | 0 | 100% | Green |
 | INC-08 | 0 | 0 | 0 | N/A | Pending |
 | INC-09 | 0 | 0 | 0 | N/A | Pending |
 | INC-10 | 0 | 0 | 0 | N/A | Pending |
@@ -352,3 +352,51 @@ evidence/INC-06-playlist-filter.png
 Filtering currently operates locally on fictional
 mock recommendations. Backend filtering integration
 remains pending.
+
+## INC-07: Recommendation Count
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T07-01 | Limit selector defaults to 20 | PASS |
+| T07-02 | All supported limits are selectable | PASS |
+| T07-03 | Recommendations respect the selected limit | PASS |
+| T07-04 | Result count displays correctly | PASS |
+| T07-05 | Filtering updates the result count | PASS |
+| T07-06 | Clear All restores the correct count | PASS |
+| T07-07 | Empty results display a count of zero | PASS |
+| T07-08 | Filtering occurs before limiting | PASS |
+| T07-09 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Dropdown selection testing.
+- Dynamic result count testing.
+- Large dataset testing using 60 mock recommendations.
+- Combined filtering and limiting tests.
+- Regression testing.
+
+### Implementation Decisions
+- Default recommendation limit is 20.
+- Available limits are 10, 20, 30, and 50.
+- Filtering occurs before limiting.
+- Original recommendation data is preserved.
+- Result count updates dynamically.
+- Added aria-live for accessibility.
+- Created large.json as a reusable testing fixture.
+
+### Results
+- Tests passed: 9/9
+- Pass rate: 100%
+- Defects identified: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-07-recommendation-count.png
+evidence/INC-07-limit-enforcement.png
+
+### Limitations
+The maximum limit of 50 remains provisional
+pending backend agreement.
+Limiting currently operates on local mock data.
