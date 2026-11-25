@@ -375,3 +375,46 @@ and recommendations are being retrieved.
 ### Acceptance Criteria
 All eight verification tests must pass before
 proceeding to INC-10.
+
+## INC-10: Error Handling and Warning Messages
+
+### Objective
+Provide clear, accessible feedback for unsuccessful
+requests, invalid input, and incomplete music data.
+
+### Requirements
+- Display inline error messages instead of browser alerts.
+- Handle invalid song URLs.
+- Handle unsupported music services.
+- Handle songs that cannot be identified.
+- Handle data retrieval failures.
+- Display warnings for incomplete song information.
+- Handle empty recommendation results.
+- Handle filters that produce no matching results.
+- Clear stale results when a new search begins.
+- Allow users to recover from errors.
+
+### Constraints
+- Use vanilla JavaScript and CSS.
+- Follow the agreed JSON contract, pending backend approval.
+- Do not expose internal error details to users.
+- Use textContent for safe message rendering.
+- Preserve existing frontend functionality.
+
+### Verification Tests
+- T10-01: Empty input displays an error.
+- T10-02: Invalid URL displays an error.
+- T10-03: Unsupported service displays an error.
+- T10-04: Song not found displays an error.
+- T10-05: Data retrieval failure displays an error.
+- T10-06: Partial data displays a warning.
+- T10-07: Empty recommendations display a message.
+- T10-08: Filters with no matches display a message.
+- T10-09: Stale results are cleared.
+- T10-10: Successful submission clears previous errors.
+- T10-11: Interface recovers after failure.
+- T10-12: Previous functionality remains intact.
+
+### Acceptance Criteria
+All twelve verification tests must pass before
+proceeding to backend integration.

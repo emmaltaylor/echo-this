@@ -88,7 +88,9 @@ function renderRecommendations(recommendations) {
     if (recommendations.length === 0) {
         const message = document.createElement("p");
         message.className = "placeholder";
-        message.textContent = "No recommendations found.";
+        message.textContent = allRecommendations.length > 0
+            ? "No recommendations match your selected filters."
+            : "No recommendations found.";
 
         container.appendChild(message);
         return;
@@ -235,6 +237,30 @@ function enableFilters() {
     document.getElementById("recommendation-limit").disabled = false;
 }
 
+function showError(message) {
+    const container = document.getElementById("error-message");
+
+    container.textContent = message;
+    container.hidden = false;
+}
+
+function showWarnings(warnings) {
+    const container = document.getElementById("warning-message");
+
+    container.textContent = warnings.join(" ");
+    container.hidden = warnings.length === 0;
+}
+
+function clearMessages() {
+    const error = document.getElementById("error-message");
+    const warning = document.getElementById("warning-message");
+
+    error.textContent = "";
+    error.hidden = true;
+
+    warning.textContent = "";
+    warning.hidden = true;
+}
 function setLoading(loading) {
     isLoading = loading;
 
@@ -251,6 +277,61 @@ function setLoading(loading) {
 /**
  * Handles song form submission.
  */
+function resetResults() {
+    allRecommendations = [];
+
+    const songInformation = document.getElementById("song-information");
+
+    songInformation.textContent = "Your submitted song will appear here.";
+    songInformation.classList.add("placeholder");
+
+    const recommendationList = document.getElementById("recommendation-list");
+
+    recommendationList.replaceChildren();
+
+    const placeholder = document.createElement("p");
+
+    placeholder.className = "placeholder";
+    placeholder.textContent = "Submit a song to discover recommendations.";
+
+    recommendationList.appendChild(placeholder);
+
+    document.getElementById("recommendation-count").textContent = "";
+
+    const checkboxes = document.querySelectorAll(
+        "#filter-panel input[type='checkbox']"
+    );
+
+    checkboxes.forEach(function(checkbox) {
+        checkbox.checked = false;
+        checkbox.disabled = true;
+    });
+
+    document.getElementById("clear-filters").disabled = true;
+    document.getElementById("recommendation-limit").disabled = true;
+}
+
+function getErrorMessage(code) {
+    const messages = {
+        INVALID_URL: "Please enter a valid song URL.",
+
+        UNSUPPORTED_SERVICE:
+            "This music service is not currently supported.",
+
+        SONG_NOT_FOUND:
+            "We could not find this song. Please check your link and try again.",
+
+        DATA_RETRIEVAL_FAILED:
+            "Unable to retrieve music information. Please try again later.",
+
+        SERVER_ERROR:
+            "Something went wrong. Please try again later."
+    };
+
+    return Object.hasOwn(messages, code)
+        ? messages[code]
+        : "An unexpected error occurred. Please try again.";
+}
 async function handleSongSubmission(event) {
     event.preventDefault();
 
@@ -258,11 +339,19 @@ async function handleSongSubmission(event) {
         return;
     }
 
+    clearMessages();
+    resetResults();
+
     const songInput = document.getElementById("song-url");
     const songUrl = songInput.value.trim();
 
-    if (!songUrl || !isValidUrl(songUrl)) {
-        alert("Please enter a valid song URL.");
+    if (!songUrl) {
+        showError("Please enter a song URL.");
+        return;
+    }
+
+    if (!isValidUrl(songUrl)) {
+        showError("Please enter a valid song URL.");
         return;
     }
 
@@ -275,17 +364,29 @@ async function handleSongSubmission(event) {
 
         console.log("Mock response:", data);
 
-        if (data.success) {
-            allRecommendations = data.recommendations;
-
-            renderSubmittedSong(data.submitted_song);
-            enableFilters();
-            clearFilters();
+        if (!data.success) {
+            showError(getErrorMessage(data.error?.code));
+            return;
         }
+
+        allRecommendations = data.recommendations;
+
+        renderSubmittedSong(data.submitted_song);
+
+        showWarnings(data.warnings ?? []);
+
+        enableFilters();
+        clearFilters();
 
     } catch (error) {
         console.error("Submission failed:", error);
-        alert("Unable to retrieve song information.");
+
+        resetResults();
+        clearMessages();
+
+        showError(
+            "Unable to retrieve music information. Please try again later."
+        );
 
     } finally {
         setLoading(false);

@@ -1,14 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
     <title>Echo This | Music Discovery</title>
+
     <link rel="stylesheet" href="styles.css">
+
     <script src="app.js" defer></script>
 </head>
+
 <body>
 
+    <!-- Website Header -->
     <header class="site-header">
         <h1>♫ Echo This</h1>
         <p>Discover music that resonates with you.</p>
@@ -16,128 +24,194 @@
 
     <main class="container">
 
-        <!-- Song submission -->
+        <!-- Song Submission -->
         <section class="panel search-panel">
+
             <h2>Find Your Next Favorite Song</h2>
+
             <p>Paste a song link to discover related music.</p>
 
-            <form id="song-form">
+            <form id="song-form" novalidate>
+
                 <label for="song-url">Song URL</label>
 
                 <div class="input-group">
+
                     <input
                         type="url"
                         id="song-url"
                         name="song-url"
-                        placeholder="Paste a song link here..."
+                        placeholder="Paste your song URL here"
                         required
                     >
+
                     <button type="submit" id="submit-button">
                         Discover
                     </button>
+
                 </div>
+
             </form>
 
-            <div id="loading-status" class="loading-status"
-                role="status" aria-live="polite" hidden>
+            <!-- Error Message -->
+            <div id="error-message"
+                 class="error-message"
+                 role="alert"
+                 hidden>
+            </div>
 
-                <div class="loading-spinner" aria-hidden="true"></div>
+            <!-- Loading Indicator -->
+            <div id="loading-status"
+                 class="loading-status"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+
+                <div class="loading-spinner"
+                     aria-hidden="true">
+                </div>
 
                 <p>Finding similar songs...</p>
 
-                <span>Please wait while we retrieve your recommendations.</span>
+                <span>
+                    Please wait while we retrieve your recommendations.
+                </span>
 
             </div>
 
             <p class="helper-text">
-                Planned services: Spotify, YouTube,
-                Apple Music and more.
+                Planned services: Spotify, YouTube, Apple Music and more.
             </p>
+
         </section>
 
-        <!-- Identified song -->
-        <section class="panel" id="submitted-song">
+        <!-- Submitted Song Information -->
+        <section class="panel submitted-song">
+
             <h2>Your Song</h2>
+
             <p id="song-information" class="placeholder">
                 Your submitted song will appear here.
             </p>
+
+            <!-- Partial Data Warnings -->
+            <div id="warning-message"
+                 class="warning-message"
+                 role="status"
+                 aria-live="polite"
+                 hidden>
+            </div>
+
         </section>
 
-        <!-- Recommendation filters -->
+        <!-- Recommendation Filters -->
         <section class="panel" id="filter-panel">
+
             <h2>Filter Recommendations</h2>
 
             <div class="filter-options">
-                <label class="filter-option">
-                    <input type="checkbox" value="producer" disabled>
+
+                <label>
+                    <input
+                        type="checkbox"
+                        value="producer"
+                        disabled
+                    >
                     Producer Match
                 </label>
 
-                <label class="filter-option">
-                    <input type="checkbox" value="bpm" disabled>
+                <label>
+                    <input
+                        type="checkbox"
+                        value="bpm"
+                        disabled
+                    >
                     BPM Match
                 </label>
 
-                <label class="filter-option">
-                    <input type="checkbox" value="playlist" disabled>
+                <label>
+                    <input
+                        type="checkbox"
+                        value="playlist"
+                        disabled
+                    >
                     Playlist Match
                 </label>
 
                 <button
                     type="button"
                     id="clear-filters"
-                    class="secondary-button"
                     disabled
                 >
                     Clear All
                 </button>
+
             </div>
 
-            <!-- Recommendation limit -->
+            <!-- Recommendation Limit -->
             <div class="limit-control">
+
                 <label for="recommendation-limit">
                     Maximum recommendations
                 </label>
 
                 <select id="recommendation-limit" disabled>
+
                     <option value="10">10</option>
+
                     <option value="20" selected>20</option>
+
                     <option value="30">30</option>
+
                     <option value="50">50</option>
+
                 </select>
+
             </div>
+
         </section>
 
-        <!-- Recommendation results -->
-        <section class="panel" id="results-section">
+        <!-- Recommendation Results -->
+        <section class="panel results-section">
+
             <h2>Recommendations</h2>
 
-            <!-- Visible recommendation count -->
-            <p
-                id="recommendation-count"
-                class="result-count"
-                aria-live="polite"
-            ></p>
+            <p id="recommendation-count"
+               class="result-count"
+               aria-live="polite">
+            </p>
 
             <div id="recommendation-list">
+
                 <p class="placeholder">
                     Submit a song to discover recommendations.
                 </p>
+
             </div>
+
         </section>
 
     </main>
 
+    <!-- Website Footer -->
     <footer class="site-footer">
-        <p>Echo This &copy; 2026</p>
-        <p>A music discovery project.</p>
+
+        <p>Echo This | Music Discovery</p>
 
         <div id="api-credits">
+
             <h3>Music Data &amp; API Credits</h3>
+
             <p>Currently using demonstration data.</p>
-            <p>Live music provider credits will be added upon integration.</p>
+
+            <p>
+                Live music provider credits will be added upon integration.
+            </p>
+
         </div>
+
     </footer>
 
 </body>
+
 </html>

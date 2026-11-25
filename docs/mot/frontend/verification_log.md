@@ -28,7 +28,7 @@ Unexecuted tests must not be counted as passing.
 | INC-07 | 9 | 9 | 0 | 100% | Green |
 | INC-08 | 7 | 7 | 0 | 100% | Green |
 | INC-09 | 8 | 8 | 0 | 100% | Green |
-| INC-10 | 0 | 0 | 0 | N/A | Pending |
+| INC-10 | 12 | 12 | 0 | 100% | Green |
 | INC-11 | 0 | 0 | 0 | N/A | Pending |
 | INC-12 | 0 | 0 | 0 | N/A | Pending |
 
@@ -493,3 +493,69 @@ evidence/INC-09-retrieval-failure.png
 - Error messages currently use browser alerts.
 - Stale results and error presentation will be
   addressed in INC-10.
+
+  ## INC-10: Error Handling and Warning Messages
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T10-01 | Empty input displays an error | PASS |
+| T10-02 | Invalid URL displays an error | PASS |
+| T10-03 | Unsupported service displays an error | PASS |
+| T10-04 | Song not found displays an error | PASS |
+| T10-05 | Data retrieval failure displays an error | PASS |
+| T10-06 | Partial data displays a warning | PASS |
+| T10-07 | Empty recommendations display a message | PASS |
+| T10-08 | Filters with no matches display a message | PASS |
+| T10-09 | Stale results are cleared | PASS |
+| T10-10 | Successful submission clears previous errors | PASS |
+| T10-11 | Interface recovers after failure | PASS |
+| T10-12 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Invalid and empty input testing.
+- Structured mock error response testing.
+- Partial and missing data testing.
+- Intentional file retrieval failure.
+- Combined filter testing.
+- Full frontend regression testing.
+
+### Implementation Decisions
+- Replaced browser alerts with inline error messages.
+- Added separate error and warning containers.
+- Centralized backend error code handling.
+- Used textContent for safe message rendering.
+- Cleared stale results before new submissions.
+- Distinguished empty results from unmatched filters.
+- Added three reusable error response fixtures.
+
+### Issues Encountered
+Initial mock response selection tests were unsuccessful.
+After adding diagnostic console logging, saving the
+JavaScript file, and performing a forced browser refresh,
+the mock selection worked correctly.
+
+The exact root cause was not conclusively established.
+All affected scenarios subsequently passed retesting.
+
+### Results
+- Tests passed: 12/12
+- Pass rate: 100%
+- Outstanding known defects: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-10-error-message.png
+evidence/INC-10-partial-data-warning.png
+evidence/INC-10-empty-recommendations.png
+evidence/INC-10-no-filter-matches.png
+
+### Limitations
+Backend errors are currently simulated using JSON fixtures.
+Actual service validation and API failures must be verified
+during backend integration.
+
+The temporary query parameter testing mechanism was
+removed after verification.

@@ -402,3 +402,32 @@ input[type="checkbox"] {
         animation: none;
     }
 }
+
+/* Error and warning messages */
+
+.error-message,
+.warning-message {
+    padding: 14px 16px;
+    margin-top: 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.error-message {
+    background-color: #351c1c;
+    border: 1px solid #813535;
+    color: #fca5a5;
+}
+
+.warning-message {
+    background-color: #352c18;
+    border: 1px solid #806322;
+    color: #fde68a;
+}
+
+.error-message[hidden],
+.warning-message[hidden] {
+    display: none;
+}
