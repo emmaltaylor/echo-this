@@ -159,3 +159,49 @@ The proposed JSON contract remains provisional
 until reviewed and approved by Person B.
 Mock data is fictional and does not represent
 live API responses.
+
+## INC-03: Song URL Submission
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T03-01 | Valid URL submission works | PASS |
+| T03-02 | Empty input is rejected | PASS |
+| T03-03 | Invalid URL is rejected | PASS |
+| T03-04 | Mock JSON response loads successfully | PASS |
+| T03-05 | Submission does not reload the page | PASS |
+| T03-06 | No unexpected console errors in clean environment | PASS |
+| T03-07 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing using a local HTTP server.
+- Browser console inspection.
+- Valid, empty, and invalid URL testing.
+- Isolated testing using Edge InPrivate mode.
+
+### Troubleshooting
+A Content Security Policy issue involving eval()
+appeared during initial browser testing.
+
+The application code was reviewed and did not
+contain eval() or other listed restricted functions.
+
+Testing was repeated in Edge InPrivate mode.
+The issue did not reappear, and mock data retrieval
+worked successfully.
+
+The evidence suggests a browser environment issue.
+The specific cause was not conclusively identified.
+No application code changes were required.
+
+### Results
+- Tests passed: 7/7
+- Pass rate: 100%
+- Confirmed application defects: 0
+- Checkpoint status: GREEN
+
+### Limitations
+All valid HTTP/HTTPS URLs currently retrieve the
+same fictional mock response. Live song identification
+and supported service validation are not implemented.
