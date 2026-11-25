@@ -24,7 +24,7 @@ Unexecuted tests must not be counted as passing.
 | INC-03 | 7 | 7 | 0 | 100% | Green |
 | INC-04 | 7 | 7 | 0 | 100% | Green |
 | INC-05 | 9 | 9 | 0 | 100% | Green |
-| INC-06 | 0 | 0 | 0 | N/A | Pending |
+| INC-06 | 10 | 10 | 0 | 100% | Green |
 | INC-07 | 0 | 0 | 0 | N/A | Pending |
 | INC-08 | 0 | 0 | 0 | N/A | Pending |
 | INC-09 | 0 | 0 | 0 | N/A | Pending |
@@ -305,3 +305,50 @@ evidence/INC-05-recommendation-cards.png
 Recommendations currently use fictional mock data.
 Filtering and clickable song links are not yet
 implemented.
+
+## INC-06: Functional Recommendation Filters
+
+Date: November 25, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T06-01 | Filters enable after successful submission | PASS |
+| T06-02 | Producer filter works correctly | PASS |
+| T06-03 | BPM filter works correctly | PASS |
+| T06-04 | Playlist filter works correctly | PASS |
+| T06-05 | Multiple filters use AND logic | PASS |
+| T06-06 | All three filters work together | PASS |
+| T06-07 | Clear All restores recommendations | PASS |
+| T06-08 | No matching results are handled gracefully | PASS |
+| T06-09 | New submissions reset filters | PASS |
+| T06-10 | Previous functionality remains intact | PASS |
+
+### Verification Method
+- Manual browser testing.
+- Individual filter testing.
+- Multiple filter combination testing.
+- Empty filtered result testing using partial.json.
+- Filter reset and restoration testing.
+- Regression testing.
+
+### Implementation Decisions
+- Separated filtering logic from rendering logic.
+- Used every() to enforce AND logic.
+- Preserved original recommendations in allRecommendations.
+- Enabled filter controls after successful submission.
+- Reset filters upon new song submission.
+- Preserved the original recommendation order.
+
+### Results
+- Tests passed: 10/10
+- Pass rate: 100%
+- Defects identified: 0
+- Checkpoint status: GREEN
+
+### Evidence
+evidence/INC-06-playlist-filter.png
+
+### Limitations
+Filtering currently operates locally on fictional
+mock recommendations. Backend filtering integration
+remains pending.

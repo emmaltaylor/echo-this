@@ -8,7 +8,8 @@
  */
 
 "use strict";
-
+// Stores the original, unfiltered recommendations.
+let allRecommendations = [];
 /**
  * Validates a submitted song URL.
  */
@@ -127,6 +128,67 @@ function renderRecommendations(recommendations) {
         container.appendChild(card);
     });
 }
+
+/**
+ * Returns recommendations matching all selected filters.
+ */
+function filterRecommendations(recommendations, selectedFilters) {
+    return recommendations.filter(function (recommendation) {
+        return selectedFilters.every(function (filter) {
+            return recommendation.match_tags.includes(filter);
+        });
+    });
+}
+
+/**
+ * Applies the currently selected filters.
+ */
+function applyFilters() {
+    const selectedFilters = Array.from(
+        document.querySelectorAll(
+            "#filter-panel input[type='checkbox']:checked"
+        )
+    ).map(function (checkbox) {
+        return checkbox.value;
+    });
+
+    const filtered = filterRecommendations(
+        allRecommendations,
+        selectedFilters
+    );
+
+    renderRecommendations(filtered);
+}
+
+/**
+ * Clears all selected filters.
+ */
+function clearFilters() {
+    const checkboxes = document.querySelectorAll(
+        "#filter-panel input[type='checkbox']"
+    );
+
+    checkboxes.forEach(function (checkbox) {
+        checkbox.checked = false;
+    });
+
+    applyFilters();
+}
+
+/**
+ * Enables recommendation filter controls.
+ */
+function enableFilters() {
+    const checkboxes = document.querySelectorAll(
+        "#filter-panel input[type='checkbox']"
+    );
+
+    checkboxes.forEach(function (checkbox) {
+        checkbox.disabled = false;
+    });
+
+    document.getElementById("clear-filters").disabled = false;
+}
 /**
  * Handles song form submission.
  */
@@ -148,9 +210,12 @@ async function handleSongSubmission(event) {
 
         console.log("Mock response:", data);
         if (data.success) {
+            allRecommendations = data.recommendations;
+
             renderSubmittedSong(data.submitted_song);
-            renderRecommendations(data.recommendations);
-        }
+            enableFilters();
+            clearFilters();
+}
     } catch (error) {
         console.error("Submission failed:", error);
         alert("Unable to retrieve song information.");
@@ -164,6 +229,17 @@ function initializeApp() {
     const songForm = document.getElementById("song-form");
 
     songForm.addEventListener("submit", handleSongSubmission);
+
+    const checkboxes = document.querySelectorAll(
+        "#filter-panel input[type='checkbox']"
+    );
+
+    checkboxes.forEach(function (checkbox) {
+        checkbox.addEventListener("change", applyFilters);
+    });
+
+    document.getElementById("clear-filters")
+        .addEventListener("click", clearFilters);
 
     console.log("Echo This frontend initialized.");
 }

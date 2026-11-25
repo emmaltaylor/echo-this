@@ -228,3 +228,42 @@ associated match tags using the JSON response.
 ### Acceptance Criteria
 All nine verification tests must pass before
 proceeding to INC-06.
+
+## INC-06: Functional Recommendation Filters
+
+### Objective
+Allow users to filter recommendations by producer,
+BPM, and playlist match types.
+
+### Requirements
+- Enable filters after successful song submission.
+- Support individual match-type filtering.
+- Support multiple filters using AND logic.
+- Update recommendations when filters change.
+- Restore all recommendations using Clear All.
+- Preserve the original recommendation order.
+- Handle filters that produce no results.
+- Reset filters when a new song is submitted.
+
+### Constraints
+- Use vanilla JavaScript.
+- Keep filtering logic separate from rendering.
+- Preserve the original recommendation data.
+- Do not modify the original match tags.
+- Preserve existing functionality.
+
+### Verification Tests
+- T06-01: Filters enable after successful submission.
+- T06-02: Producer filter works correctly.
+- T06-03: BPM filter works correctly.
+- T06-04: Playlist filter works correctly.
+- T06-05: Multiple filters use AND logic.
+- T06-06: All three filters work together.
+- T06-07: Clear All restores recommendations.
+- T06-08: No matching results are handled gracefully.
+- T06-09: New submissions reset filters.
+- T06-10: Previous functionality remains intact.
+
+### Acceptance Criteria
+All ten verification tests must pass before
+proceeding to INC-07.
