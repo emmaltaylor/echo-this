@@ -50,3 +50,76 @@ FR-1, FR-2, NFR 6.4, NFR 6.6.
 ### Acceptance Criteria
 
 All six tests must pass before proceeding to INC-02.
+
+## INC-02: JSON Contract and Mock Responses
+
+Date: November 25, 2026
+Critical Checkpoint: Yes
+
+### Implementation Prompt
+
+Using prompt_0.md as the master context, define a
+provisional JSON contract between the frontend and backend.
+
+The contract must support:
+
+- Submitted song URL.
+- Identified song information.
+- Recommended song title and artist.
+- Producer, BPM and Playlist match tags.
+- Multiple match tags per recommendation.
+- External song links.
+- Selected filters.
+- Adjustable recommendation count.
+- Warnings for unavailable information.
+- User-friendly error messages.
+- Empty recommendation results.
+
+Create sample JSON files containing fictional song data
+for independent frontend development and testing.
+
+Keep the mock data separate from the user interface.
+Do not implement real API calls or recommendation
+algorithms in this increment.
+
+The contract must remain provisional until approved
+by Person B.
+
+### Dependencies
+
+INC-01: Completed and verified.
+
+### Related Requirements
+
+FR-4 through FR-15, FR-20 through FR-23.
+
+### Verification Protocol
+
+| Test ID | Test Case | Expected Result |
+|---|---|---|
+| T02-01 | Parse sample JSON files | All files contain valid JSON |
+| T02-02 | Inspect submitted song | Required song fields exist |
+| T02-03 | Inspect recommendations | Titles, artists, links and match tags exist |
+| T02-04 | Inspect multiple match tags | Multiple tags are supported |
+| T02-05 | Inspect error responses | Error codes and messages exist |
+| T02-06 | Inspect empty response | Empty recommendation array is supported |
+| T02-07 | Inspect partial data response | Warnings and available results coexist |
+| T02-08 | Regression test INC-01 | Existing frontend remains functional |
+
+### Acceptance Criteria
+
+All eight tests must pass.
+
+Team approval of the JSON contract remains pending
+until coordination with Person B.
+
+### Critical Checkpoint Protocol
+
+Risk: Incompatible frontend and backend data structures.
+
+Isolation: Validate JSON files independently of the UI.
+
+Mitigation: Document and share the proposed contract
+with Person B.
+
+Rollback: Restore the last verified frontend commit.

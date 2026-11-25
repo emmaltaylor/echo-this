@@ -1,0 +1,48 @@
+
+{
+    "success": true,
+    "submitted_song": {
+        "id": "song-001",
+        "title": "Midnight Echo",
+        "artist": "Luna Waves",
+        "url": "https://example.com/song-001",
+        "bpm": 120,
+        "producers": ["Alex Rivers"]
+    },
+    "recommendations": [
+        {
+            "song": {
+                "id": "song-002",
+                "title": "After Hours",
+                "artist": "Neon Dreams",
+                "url": "https://example.com/song-002",
+                "bpm": 122,
+                "producers": ["Alex Rivers"]
+            },
+            "match_tags": ["producer", "bpm", "playlist"]
+        },
+        {
+            "song": {
+                "id": "song-003",
+                "title": "Ocean Lights",
+                "artist": "Silver Sky",
+                "url": "https://example.com/song-003",
+                "bpm": 118,
+                "producers": ["Alex Rivers"]
+            },
+            "match_tags": ["producer", "bpm"]
+        },
+        {
+            "song": {
+                "id": "song-004",
+                "title": "City Dreams",
+                "artist": "Velvet Moon",
+                "url": "https://example.com/song-004",
+                "bpm": 140,
+                "producers": ["Jordan Lane"]
+            },
+            "match_tags": ["playlist"]
+        }
+    ],
+    "warnings": []
+}

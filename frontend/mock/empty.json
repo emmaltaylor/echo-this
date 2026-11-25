@@ -1,0 +1,14 @@
+
+{
+    "success": true,
+    "submitted_song": {
+        "id": "song-001",
+        "title": "Midnight Echo",
+        "artist": "Luna Waves",
+        "url": "https://example.com/song-001",
+        "bpm": 120,
+        "producers": ["Alex Rivers"]
+    },
+    "recommendations": [],
+    "warnings": []
+}
