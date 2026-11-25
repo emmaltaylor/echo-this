@@ -123,3 +123,38 @@ Mitigation: Document and share the proposed contract
 with Person B.
 
 Rollback: Restore the last verified frontend commit.
+
+## INC-03: Song URL Submission
+
+### Objective
+Implement functional song URL submission using
+local mock JSON responses.
+
+### Requirements
+- Capture the URL entered by the user.
+- Handle Discover button submission.
+- Prevent default form submission behavior.
+- Validate that the input is a valid URL.
+- Retrieve the appropriate mock JSON response.
+- Handle empty or invalid input.
+- Preserve the existing frontend layout.
+
+### Constraints
+- Use vanilla JavaScript.
+- Do not require a working backend.
+- Follow the proposed JSON contract.
+- Keep submission logic separate from presentation.
+- Do not expose API credentials.
+
+### Verification Tests
+- T03-01: Valid URL submission works.
+- T03-02: Empty input is rejected.
+- T03-03: Invalid URL is rejected.
+- T03-04: Mock JSON response loads successfully.
+- T03-05: Submission does not reload the page.
+- T03-06: No unexpected console errors.
+- T03-07: Previous functionality remains intact.
+
+### Acceptance Criteria
+All seven verification tests must pass before
+proceeding to INC-04.

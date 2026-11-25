@@ -1,14 +1,66 @@
-
 /**
  * Echo This - Frontend Application
  *
  * Handles user interactions and communication
  * between the interface and the backend.
  *
- * INC-01: Initial frontend skeleton.
+ * INC-03: Song URL submission and mock data retrieval.
  */
 
 "use strict";
+
+/**
+ * Validates a submitted song URL.
+ */
+function isValidUrl(value) {
+    try {
+        const url = new URL(value);
+
+        return url.protocol === "https:" ||
+               url.protocol === "http:";
+    } catch {
+        return false;
+    }
+}
+
+/**
+ * Retrieves a local mock response.
+ */
+async function fetchMockResponse(filename) {
+    const response = await fetch(`mock/${filename}.json`);
+
+    if (!response.ok) {
+        throw new Error("Unable to retrieve mock data.");
+    }
+
+    return await response.json();
+}
+
+/**
+ * Handles song form submission.
+ */
+async function handleSongSubmission(event) {
+    event.preventDefault();
+
+    const songInput = document.getElementById("song-url");
+    const songUrl = songInput.value.trim();
+
+    if (!songUrl || !isValidUrl(songUrl)) {
+        alert("Please enter a valid song URL.");
+        return;
+    }
+
+    console.log("Submitted URL:", songUrl);
+
+    try {
+        const data = await fetchMockResponse("success");
+
+        console.log("Mock response:", data);
+    } catch (error) {
+        console.error("Submission failed:", error);
+        alert("Unable to retrieve song information.");
+    }
+}
 
 /**
  * Initializes the frontend application.
@@ -16,10 +68,7 @@
 function initializeApp() {
     const songForm = document.getElementById("song-form");
 
-    // Prevent page reload during skeleton development.
-    songForm.addEventListener("submit", function (event) {
-        event.preventDefault();
-    });
+    songForm.addEventListener("submit", handleSongSubmission);
 
     console.log("Echo This frontend initialized.");
 }

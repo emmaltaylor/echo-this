@@ -21,7 +21,7 @@ Unexecuted tests must not be counted as passing.
 |---|---|---|---|---|---|
 | INC-01 | 6 | 6 | 0 | 100% | Green |
 | INC-02 | 8 | 8 | 0 | 100% | Green |
-| INC-03 | 0 | 0 | 0 | N/A | Pending |
+| INC-03 | 7 | 7 | 0 | 100% | Green |
 | INC-04 | 0 | 0 | 0 | N/A | Pending |
 | INC-05 | 0 | 0 | 0 | N/A | Pending |
 | INC-06 | 0 | 0 | 0 | N/A | Pending |
