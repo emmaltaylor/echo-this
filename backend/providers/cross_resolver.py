@@ -146,7 +146,7 @@ class CrossServiceSongResolver:
         return MetadataMatchedSong(
             id=song.id,
             title=metadata["title"],
-            artist=metadata["artist"],
+            artist=song.artist,
             bpm=song.bpm,
             producers=song.producers,
             external_url=metadata["source_url"],

@@ -26,6 +26,32 @@ def _duration(value):
     return value if math.isfinite(value) and value > 0 else None
 
 
+
+def _artist_matches(track, artist):
+    primary = track.get("artist")
+    primary = _normal(primary.get("name")) if isinstance(primary, dict) else ""
+    if primary and primary == _normal(artist):
+        return True
+
+    expected = {_normal(name) for name in artist.split(",")}
+    if len(expected) < 2 or "" in expected or primary not in expected:
+        return False
+
+    contributors = track.get("contributors")
+    if not isinstance(contributors, list):
+        return False
+
+    performers = {primary}
+    for credit in contributors:
+        if (
+            isinstance(credit, dict)
+            and _normal(credit.get("role")) in {"main", "featured"}
+        ):
+            performers.add(_normal(credit.get("name")))
+
+    return expected <= performers
+
+
 class MetadataCatalogMatcher:
     def __init__(self, deezer):
         self.deezer = deezer
@@ -50,11 +76,11 @@ class MetadataCatalogMatcher:
             return (
                 _normal(track.get("title")) == _normal(title)
                 and isinstance(credit, dict)
-                and _normal(credit.get("name")) == _normal(artist)
+                and _artist_matches(track, artist)
             )
 
         for candidate in candidates[:10]:
-            if not names_match(candidate):
+            if _normal(candidate.get("title")) != _normal(title):
                 continue
 
             identifier = str(candidate.get("id", ""))
