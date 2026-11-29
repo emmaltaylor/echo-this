@@ -66,6 +66,9 @@ class RecommendationService:
         candidates = self._unique_candidates(source, self.provider.find_candidates(source))
 
         recs, warnings = self._tag_candidates(source, candidates)
+        note = getattr(source, "identification_note", "")
+        if note and note not in warnings:
+            warnings.append(note)
         recs = [r for r in recs if r.match_count() > 0]
         recs = self.ranker.rank(recs)
         recs = self.filter.apply(recs, selected_types)

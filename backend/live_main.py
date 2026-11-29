@@ -1,5 +1,7 @@
 from backend.providers.cross_resolver import CrossServiceSongResolver
 from backend.providers.spotify import SpotifyClient
+from backend.providers.apple import AppleMusicClient
+from backend.providers.youtube import YouTubeClient
 """Run: uvicorn backend.live_main:create_live_app --factory --port 8001."""
 
 from contextlib import asynccontextmanager
@@ -88,7 +90,8 @@ def create_live_app(env_file=None):
             if client_id and client_secret else None
         )
         resolver = CrossServiceSongResolver(
-            deezer_resolver, deezer, spotify
+            deezer_resolver, deezer, spotify,
+            apple=AppleMusicClient(http), youtube=YouTubeClient(http),
         )
         provider = CachedMusicProvider(
             LiveMusicProvider(resolver, deezer, lastfm, limit, playlists=DeezerPlaylistLookup(deezer))

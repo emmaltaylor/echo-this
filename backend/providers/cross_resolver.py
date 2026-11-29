@@ -11,6 +11,7 @@ from backend.exceptions import (
     UnsupportedServiceException,
 )
 from backend.url_validator import UrlValidator
+from backend.providers.metadata_matcher import MetadataCatalogMatcher, MetadataMatchedSong
 
 
 def _isrc(value):
@@ -26,10 +27,12 @@ def _isrc(value):
 
 
 class CrossServiceSongResolver:
-    def __init__(self, deezer_resolver, deezer, spotify=None):
+    def __init__(self, deezer_resolver, deezer, spotify=None, apple=None, youtube=None):
         self.deezer_resolver = deezer_resolver
         self.deezer = deezer
         self.spotify = spotify
+        self.apple = apple
+        self.youtube = youtube
         self.validator = UrlValidator()
 
     def supports(self, url):
@@ -38,6 +41,11 @@ class CrossServiceSongResolver:
             host = urlsplit(url.strip()).hostname
             return host in {"deezer.com", "www.deezer.com"} or (
                 host == "open.spotify.com" and self.spotify is not None
+            ) or (
+                host == "music.apple.com" and self.apple is not None
+            ) or (
+                host in {"youtube.com", "www.youtube.com", "music.youtube.com", "youtu.be"}
+                and self.youtube is not None
             )
         except InvalidUrlException:
             return False
@@ -49,6 +57,15 @@ class CrossServiceSongResolver:
         if host in {"deezer.com", "www.deezer.com"}:
             return self.deezer_resolver.resolve(url)
 
+        if host == "music.apple.com" and self.apple is not None:
+            return self._resolve_metadata(
+                self.apple.get_metadata(url), require_duration=True
+            )
+        if (
+            host in {"youtube.com", "www.youtube.com", "music.youtube.com", "youtu.be"}
+            and self.youtube is not None
+        ):
+            return self._resolve_metadata(self.youtube.get_metadata(url))
         if host != "open.spotify.com" or self.spotify is None:
             raise UnsupportedServiceException()
 
@@ -120,3 +137,17 @@ class CrossServiceSongResolver:
     def to_song(self, track):
         """Enrich Deezer candidate metadata using the shared resolver."""
         return self.deezer_resolver.to_song(track)
+
+    def _resolve_metadata(self, metadata, *, require_duration=False):
+        track = MetadataCatalogMatcher(self.deezer).match(
+            metadata, require_duration=require_duration
+        )
+        song = self.to_song(track)
+        return MetadataMatchedSong(
+            id=song.id,
+            title=metadata["title"],
+            artist=metadata["artist"],
+            bpm=song.bpm,
+            producers=song.producers,
+            external_url=metadata["source_url"],
+        )
