@@ -1,3 +1,5 @@
+from backend.providers.cross_resolver import CrossServiceSongResolver
+from backend.providers.spotify import SpotifyClient
 """Run: uvicorn backend.live_main:create_live_app --factory --port 8001."""
 
 from contextlib import asynccontextmanager
@@ -73,7 +75,21 @@ def create_live_app(env_file=None):
             "MUSICBRAINZ_USER_AGENT", MusicBrainzClient.USER_AGENT
         )
         lastfm = LastFmClient(http, key)
-        resolver = DeezerSongResolver(deezer, musicbrainz)
+        deezer_resolver = DeezerSongResolver(deezer, musicbrainz)
+        client_id = setting("SPOTIFY_CLIENT_ID")
+        client_secret = setting("SPOTIFY_CLIENT_SECRET")
+        if bool(client_id) != bool(client_secret):
+            raise RuntimeError(
+                "Set both SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET, "
+                "or leave both blank."
+            )
+        spotify = (
+            SpotifyClient(http, client_id, client_secret)
+            if client_id and client_secret else None
+        )
+        resolver = CrossServiceSongResolver(
+            deezer_resolver, deezer, spotify
+        )
         provider = CachedMusicProvider(
             LiveMusicProvider(resolver, deezer, lastfm, limit, playlists=DeezerPlaylistLookup(deezer))
         )

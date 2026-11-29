@@ -16,6 +16,17 @@ class DeezerSongResolver:
         self.musicbrainz = musicbrainz
         self.validator = UrlValidator()
 
+    def supports(self, url: str) -> bool:
+        from backend.exceptions import InvalidUrlException
+
+        try:
+            self.validator.validate(url)
+            return urlsplit(url.strip()).hostname in {
+                "deezer.com", "www.deezer.com"
+            }
+        except InvalidUrlException:
+            return False
+
     def resolve(self, url: str) -> Song:
         """Identify a Deezer track URL. Other services need separate resolvers."""
         self.validator.validate(url)

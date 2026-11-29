@@ -35,9 +35,7 @@ class LiveMusicProvider(MusicDataProvider):
     def supports(self, url: str) -> bool:
         try:
             self.validator.validate(url)
-            return urlsplit(url.strip()).hostname in {
-                "deezer.com", "www.deezer.com"
-            }
+            return bool(self.resolver.supports(url))
         except InvalidUrlException:
             return False
 

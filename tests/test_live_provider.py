@@ -27,6 +27,7 @@ SONG = Song(
 def setup_provider():
     resolver, deezer, lastfm = Mock(), Mock(), Mock()
     resolver.resolve.return_value = SOURCE
+    resolver.supports.side_effect = lambda url: url.startswith("https://www.deezer.com/track/")
     resolver.to_song.return_value = SONG
     deezer.search_tracks.return_value = [TRACK]
     deezer.get_track.return_value = TRACK

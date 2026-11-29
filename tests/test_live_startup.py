@@ -8,7 +8,7 @@ from backend.live_main import RequestThrottle, create_live_app
 @pytest.fixture
 def env_file(tmp_path, monkeypatch):
     for name in [
-        "LASTFM_API_KEY", "ECHO_MAX_CANDIDATES", "MUSICBRAINZ_USER_AGENT",
+        "SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "LASTFM_API_KEY", "ECHO_MAX_CANDIDATES", "MUSICBRAINZ_USER_AGENT",
         "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY",
         "http_proxy", "https_proxy", "all_proxy",
     ]:
