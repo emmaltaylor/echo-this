@@ -348,6 +348,59 @@ test("Reject inherited object property as error code", function() {
         "An unexpected error occurred. Please try again."
     );
 });
+
+// Backend connection tests (INC-11)
+
+addSection("5. Backend Connection");
+
+test("Request body uses the JSON contract field names", function() {
+    const body = buildRecommendationRequest("https://example.com/song");
+
+    assertArrayEqual(Object.keys(body), ["song_url", "filters", "limit"]);
+    assertEqual(body.song_url, "https://example.com/song");
+});
+
+test("Request asks for no filters and the maximum limit", function() {
+    const body = buildRecommendationRequest("https://example.com/song");
+
+    assertArrayEqual(body.filters, []);
+    assertEqual(body.limit, 80);
+});
+
+test("Endpoint path matches the backend", function() {
+    assertEqual(API_ENDPOINT, "/api/recommendations");
+});
+
+test("Unknown error code shows the backend's own message", function() {
+    assertEqual(
+        getErrorMessage(
+            "INVALID_LIMIT",
+            "Please choose a whole number of results between 1 and 80."
+        ),
+        "Please choose a whole number of results between 1 and 80."
+    );
+});
+
+test("Known error code ignores the backend message", function() {
+    assertEqual(
+        getErrorMessage("INVALID_URL", "some other wording"),
+        "Please enter a valid song URL."
+    );
+});
+
+test("Unknown error code with empty message uses the default", function() {
+    assertEqual(
+        getErrorMessage("UNKNOWN_ERROR", ""),
+        "An unexpected error occurred. Please try again."
+    );
+});
+
+test("Inherited property with a backend message uses the message", function() {
+    assertEqual(
+        getErrorMessage("toString", "Backend text"),
+        "Backend text"
+    );
+});
     showSummary();
 }
 

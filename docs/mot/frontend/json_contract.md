@@ -1,9 +1,9 @@
 
 # Echo This - Frontend/Backend JSON Contract
 
-Version: 0.1
-Date: November 25, 2026
-Status: Proposed - Pending Person B approval
+Version: 1.0
+Date: November 25, 2026 (approved and implemented by Nico San Esteban)
+Status: Approved - implemented in backend/app.py and verified end to end
 
 ## 1. Purpose
 
@@ -27,7 +27,11 @@ Content-Type: application/json
 
 Default filters: []
 Default limit: 20
-Maximum limit: Pending team agreement.
+Maximum limit: 80 (larger values are capped at 80).
+
+Filter values are the same words used in match_tags:
+"producer", "bpm" and "playlist". Unknown values are rejected
+with INVALID_FILTER. Repeated values are ignored.
 
 ## 4. Successful Response Fields
 
@@ -85,12 +89,24 @@ An unsuccessful response contains:
 
 Supported error codes:
 
-- INVALID_URL
-- UNSUPPORTED_SERVICE
+- INVALID_URL (blank, not a web link, or too long)
+- UNSUPPORTED_SERVICE (a valid link from an unsupported service)
 - SONG_NOT_FOUND
 - DATA_RETRIEVAL_FAILED
 - SERVER_ERROR
 
+Additional codes added by the backend. error.message is always
+user-friendly, and the frontend shows it when it has no message
+of its own for the code:
+
+- INVALID_LIMIT (limit is not a whole number from 1 to 80)
+- INVALID_FILTER (unknown or malformed filter)
+- INVALID_REQUEST (the request body could not be read)
+- NOT_FOUND / METHOD_NOT_ALLOWED (unknown /api address)
+
+HTTP status codes: 400 for invalid input, 404 for SONG_NOT_FOUND,
+502 for DATA_RETRIEVAL_FAILED, 500 for SERVER_ERROR. The body
+always has the same JSON shape whatever the status.
 ## 9. Empty Results
 
 A successful response may contain an empty
@@ -115,5 +131,18 @@ fictional and intended only for testing.
 
 ## 12. Integration Status
 
-Endpoint, field names and response structure are
-provisional until reviewed by Person B.
+Reviewed and approved by Person B. The backend follows this
+contract exactly. Details confirmed or added during review:
+
+- A null producers value means unavailable (never an empty array).
+- A song url may be an empty string when no link is known.
+- Optional extra fields in a successful response, which the
+  frontend may ignore: count, message (a friendly sentence when
+  recommendations is empty) and applied ({ filters, limit }).
+- The frontend asks for limit 80 once, then filters and limits the
+  list in the browser. The backend would also filter and limit
+  itself if asked.
+- Same-origin only: open the app through the backend address
+  (http://127.0.0.1:8000), not by opening index.html as a file.
+- ?mock=NAME on the page address (for example ?mock=partial) loads
+  frontend/mock/NAME.json instead of calling the backend.

@@ -41,6 +41,49 @@ async function fetchMockResponse(filename) {
     return await response.json();
 }
 /**
+ * Backend connection (INC-11).
+ *
+ * The page asks the backend for the maximum number of results once; filtering
+ * and the "Maximum recommendations" menu then work instantly in the browser.
+ * Add ?mock=success (or empty, partial, error, not_found, unsupported,
+ * retrieval_failed, large) to the page address to use a local mock file instead.
+ */
+const API_ENDPOINT = "/api/recommendations";
+const API_MAX_LIMIT = 80;
+
+/**
+ * Builds the JSON request body described in json_contract.md.
+ */
+function buildRecommendationRequest(songUrl) {
+    return {
+        song_url: songUrl,
+        filters: [],
+        limit: API_MAX_LIMIT
+    };
+}
+
+/**
+ * Retrieves recommendations from the backend (or from a mock file).
+ */
+async function fetchRecommendations(songUrl) {
+    const mockName = new URLSearchParams(window.location.search).get("mock");
+
+    if (mockName) {
+        return await fetchMockResponse(mockName);
+    }
+
+    const response = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(buildRecommendationRequest(songUrl))
+    });
+
+    // Error responses also carry JSON ({ success: false, error: {...} }),
+    // so the body is read whatever the HTTP status is.
+    return await response.json();
+}
+
+/**
  * Displays the identified song information.
  */
 function renderSubmittedSong(song) {
@@ -311,7 +354,7 @@ function resetResults() {
     document.getElementById("recommendation-limit").disabled = true;
 }
 
-function getErrorMessage(code) {
+function getErrorMessage(code, serverMessage) {
     const messages = {
         INVALID_URL: "Please enter a valid song URL.",
 
@@ -328,8 +371,14 @@ function getErrorMessage(code) {
             "Something went wrong. Please try again later."
     };
 
-    return Object.hasOwn(messages, code)
-        ? messages[code]
+    if (Object.hasOwn(messages, code)) {
+        return messages[code];
+    }
+
+    // Codes not listed above (for example INVALID_LIMIT) carry their own
+    // user-friendly message from the backend.
+    return typeof serverMessage === "string" && serverMessage
+        ? serverMessage
         : "An unexpected error occurred. Please try again.";
 }
 async function handleSongSubmission(event) {
@@ -360,12 +409,12 @@ async function handleSongSubmission(event) {
     setLoading(true);
 
     try {
-        const data = await fetchMockResponse("success");
+        const data = await fetchRecommendations(songUrl);
 
-        console.log("Mock response:", data);
+        console.log("Backend response:", data);
 
         if (!data.success) {
-            showError(getErrorMessage(data.error?.code));
+            showError(getErrorMessage(data.error?.code, data.error?.message));
             return;
         }
 
