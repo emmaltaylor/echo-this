@@ -16,6 +16,7 @@ from backend.providers.lastfm import LastFmClient
 from backend.providers.live import LiveMusicProvider
 from backend.providers.musicbrainz import MusicBrainzClient
 from backend.providers.resolver import DeezerSongResolver
+from backend.providers.playlists import DeezerPlaylistLookup
 
 
 class RequestThrottle:
@@ -74,7 +75,7 @@ def create_live_app(env_file=None):
         lastfm = LastFmClient(http, key)
         resolver = DeezerSongResolver(deezer, musicbrainz)
         provider = CachedMusicProvider(
-            LiveMusicProvider(resolver, deezer, lastfm, limit)
+            LiveMusicProvider(resolver, deezer, lastfm, limit, playlists=DeezerPlaylistLookup(deezer))
         )
         app = create_app(provider)
     except Exception:

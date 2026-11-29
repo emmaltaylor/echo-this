@@ -17,7 +17,7 @@ def _normal(value: str) -> str:
 
 
 class LiveMusicProvider(MusicDataProvider):
-    def __init__(self, resolver, deezer, lastfm, max_candidates=20):
+    def __init__(self, resolver, deezer, lastfm, max_candidates=20, playlists=None):
         if (
             isinstance(max_candidates, bool)
             or not isinstance(max_candidates, int)
@@ -28,6 +28,7 @@ class LiveMusicProvider(MusicDataProvider):
         self.resolver = resolver
         self.deezer = deezer
         self.lastfm = lastfm
+        self.playlists = playlists
         self.max_candidates = max_candidates
         self.validator = UrlValidator()
 
@@ -90,5 +91,9 @@ class LiveMusicProvider(MusicDataProvider):
         return songs
 
     def get_playlist_peers(self, song: Song) -> set[str]:
-        """Playlist retrieval is not implemented; never invent memberships."""
-        return set()
+        """Return verified identities from the configured playlist lookup."""
+        return (
+            self.playlists.get_peers(song)
+            if self.playlists is not None
+            else set()
+        )

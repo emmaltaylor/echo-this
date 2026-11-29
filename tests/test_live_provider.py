@@ -109,3 +109,19 @@ def test_total_metadata_failure_is_reported():
 def test_does_not_invent_playlist_membership():
     provider, resolver, deezer, lastfm = setup_provider()
     assert provider.get_playlist_peers(SOURCE) == set()
+
+
+def test_playlist_membership_comes_from_lookup():
+    provider, resolver, deezer, lastfm = setup_provider()
+    provider.playlists = Mock()
+    provider.playlists.get_peers.return_value = {SONG.id}
+    assert provider.get_playlist_peers(SOURCE) == {SONG.id}
+    provider.playlists.get_peers.assert_called_once_with(SOURCE)
+
+
+def test_playlist_failure_propagates_for_service_warning():
+    provider, resolver, deezer, lastfm = setup_provider()
+    provider.playlists = Mock()
+    provider.playlists.get_peers.side_effect = ExternalServiceException()
+    with pytest.raises(ExternalServiceException):
+        provider.get_playlist_peers(SOURCE)
