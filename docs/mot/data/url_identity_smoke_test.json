@@ -1,0 +1,10 @@
+{
+  "apple": {
+    "source_url": "https://music.apple.com/us/album/billie-jean/269572838?i=269573364",
+    "mapping": "URL not found in MusicBrainz"
+  },
+  "youtube": {
+    "source_url": "https://www.youtube.com/watch?v=Zi_XLOBDo_Y",
+    "mapping": "URL not found in MusicBrainz"
+  }
+}
