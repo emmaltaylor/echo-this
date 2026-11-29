@@ -14,29 +14,9 @@ Unlike traditional recommendation systems, Echo This explains why each song was 
 
 - **Song Submission:** Enter a song URL to discover related music.
 - **Producer Matching:** Find songs that share the same producer.
-- **BPM Matching:** Discover songs with similar tempos.
-- **Playlist Matching:** Find songs connected through playlist data.
+- **BPM Matching:** Discover songs with similar tempos (within ±5 BPM).
+- **Playlist Matching:** Find songs that appear in the same playlist.
 - **Match Tags:** Display the reasons each song was recommended.
 - **Recommendation Ranking:** Prioritize songs matching multiple criteria.
 - **Customizable Filters:** Filter recommendations by one or more match types.
-- **External Music Links:** Open recommended songs through supported music services.
-
-Feature availability will depend on the music data accessible through the selected APIs.
-
-## Project Team
-
-- Emma Taylor
-- Nico San Esteban
-- Julian Gomez
-
-## Documentation
-
-See [Software Requirements Specification](Project_SRS_Group16.pdf) for the complete project requirements.
-
-## Development Status
-
-In development — initial repository setup.
-
-## Technology Stack
-
-To be determined by the development team.
+- **Adjustable Results:** Show 20 recommendations

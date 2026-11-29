@@ -36,3 +36,8 @@ def test_demo_unknown_song_and_other_service():
 
 def test_root_serves_frontend_folder():
     assert client.get("/").status_code == 200
+
+def test_favicon_is_served():
+    r = client.get("/favicon.ico")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("image/")
+    assert len(r.content) > 100

@@ -5,6 +5,8 @@ base itself. Each exception carries a user-friendly ``user_message`` so the
 server layer can show an understandable error (SRS FR-6, FR-21, FR-22).
 """
 
+from __future__ import annotations
+
 
 class EchoThisException(Exception):
     """Abstract base class for every Echo This error."""
