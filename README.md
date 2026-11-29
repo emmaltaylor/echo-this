@@ -19,4 +19,4 @@ Unlike traditional recommendation systems, Echo This explains why each song was 
 - **Match Tags:** Display the reasons each song was recommended.
 - **Recommendation Ranking:** Prioritize songs matching multiple criteria.
 - **Customizable Filters:** Filter recommendations by one or more match types.
-- **Adjustable Results:** Show 20 recommendations
+- **Adjustable Results:** Show 20 recommendations by default, with a user-adjustable maximum
