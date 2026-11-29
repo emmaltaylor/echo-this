@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-11-29T19:54:54.568654+00:00",
+  "isrc": "USSM19902991",
+  "checks": [
+    {
+      "id": "f980fc14-e29b-481d-ad3a-5ed9b4ab6340",
+      "status": 200,
+      "title": "Billie Jean",
+      "version": "album / single version",
+      "producers": [
+        "Michael Jackson",
+        "Quincy Jones"
+      ]
+    }
+  ],
+  "lookup_status": 200
+}
