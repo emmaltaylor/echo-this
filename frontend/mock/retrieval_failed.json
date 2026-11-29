@@ -1,0 +1,7 @@
+{
+    "success": false,
+    "error": {
+        "code": "DATA_RETRIEVAL_FAILED",
+        "message": "Unable to retrieve music information."
+    }
+}

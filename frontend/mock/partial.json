@@ -1,0 +1,28 @@
+
+{
+    "success": true,
+    "submitted_song": {
+        "id": "song-001",
+        "title": "Midnight Echo",
+        "artist": "Luna Waves",
+        "url": "https://example.com/song-001",
+        "bpm": 120,
+        "producers": null
+    },
+    "recommendations": [
+        {
+            "song": {
+                "id": "song-003",
+                "title": "Ocean Lights",
+                "artist": "Silver Sky",
+                "url": "https://example.com/song-003",
+                "bpm": 118,
+                "producers": null
+            },
+            "match_tags": ["bpm"]
+        }
+    ],
+    "warnings": [
+        "Producer information is currently unavailable."
+    ]
+}

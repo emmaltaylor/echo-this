@@ -1,0 +1,7 @@
+{
+    "success": false,
+    "error": {
+        "code": "SONG_NOT_FOUND",
+        "message": "The submitted song could not be identified."
+    }
+}

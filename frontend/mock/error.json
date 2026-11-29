@@ -1,0 +1,8 @@
+
+{
+    "success": false,
+    "error": {
+        "code": "INVALID_URL",
+        "message": "Please enter a valid song URL from a supported music service."
+    }
+}
