@@ -372,7 +372,7 @@ function getErrorMessage(code, serverMessage) {
     };
 
     if (
-        code === "SONG_NOT_FOUND"
+        ["SONG_NOT_FOUND", "INVALID_URL"].includes(code)
         && typeof serverMessage === "string"
         && serverMessage.trim()
     ) {

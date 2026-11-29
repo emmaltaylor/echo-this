@@ -14,6 +14,7 @@ from dotenv import dotenv_values
 import httpx
 
 from backend.app import create_app
+from backend.url_validator import UrlValidator
 from backend.providers.cached import CachedMusicProvider
 from backend.providers.deezer import DeezerClient
 from backend.providers.lastfm import LastFmClient
@@ -96,7 +97,7 @@ def create_live_app(env_file=None):
         provider = CachedMusicProvider(
             LiveMusicProvider(resolver, deezer, lastfm, limit, playlists=DeezerPlaylistLookup(deezer))
         )
-        app = create_app(provider)
+        app = create_app(provider, validator=UrlValidator())
     except Exception:
         http.close()
         raise

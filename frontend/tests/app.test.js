@@ -381,10 +381,10 @@ test("Unknown error code shows the backend's own message", function() {
     );
 });
 
-test("Known error code ignores the backend message", function() {
+test("Invalid URL shows backend guidance", function() {
     assertEqual(
-        getErrorMessage("INVALID_URL", "some other wording"),
-        "Please enter a valid song URL."
+        getErrorMessage("INVALID_URL", "Please share the song instead of the album."),
+        "Please share the song instead of the album."
     );
 });
 

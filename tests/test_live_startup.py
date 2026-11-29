@@ -81,3 +81,45 @@ def test_throttle_tracks_hosts_separately():
     assert now[0] == 0
     throttle(musicbrainz)
     assert now[0] == pytest.approx(1.1)
+
+
+@pytest.mark.parametrize("url,code", [
+    (
+        "https://music.apple.com/us/album/die-with-a-smile-single/1762656724",
+        "INVALID_URL",
+    ),
+    (
+        "https://open.spotify.com/album/0123456789ABCDEFGHIJKL",
+        "INVALID_URL",
+    ),
+    (
+        "https://www.youtube.com/playlist?list=example",
+        "INVALID_URL",
+    ),
+    (
+        "https://example.com/track/1",
+        "UNSUPPORTED_SERVICE",
+    ),
+])
+def test_live_validation_preserves_specific_errors_without_network(
+    env_file, url, code
+):
+    app = create_live_app(env_file)
+
+    def reject_external(request):
+        pytest.fail("Rejected links must not call music APIs")
+
+    app.state.music_http.event_hooks["request"].append(reject_external)
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/api/recommendations", json={"song_url": url}
+        )
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == code
+
+    if code == "INVALID_URL":
+        assert "song link" in response.json()["error"]["message"]
+
+    assert app.state.music_http.is_closed
