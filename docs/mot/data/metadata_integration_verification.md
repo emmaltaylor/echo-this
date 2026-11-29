@@ -29,3 +29,12 @@ Date: 2026-11-29
 - The metadata-based identification warning was displayed.
 - Three recommendations appeared with Producer Match tags:
   Angels Like You, Blade Of Grass, and Speechless.
+
+## Successful live Apple Music song resolution
+- URL: https://music.apple.com/us/album/die-with-a-smile/1780408425?i=1780408729
+- Song resolved as Die With A Smile.
+- Apple supplied Lady Gaga & Bruno Mars; both performers were confirmed
+  against Deezer contributor credits.
+- Producer credits were displayed.
+- Missing-BPM and metadata-match warnings were displayed.
+- Recommendation results require separate visual confirmation.

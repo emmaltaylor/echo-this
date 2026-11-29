@@ -79,3 +79,34 @@ def test_resolved_song_uses_catalog_artist_for_downstream_lookups():
     assert song.artist == "Lady Gaga"
     assert song.external_url == META["source_url"]
     assert song.identification_note
+
+
+@pytest.mark.parametrize("artist", [
+    "Lady Gaga & Bruno Mars",
+    "Lady Gaga, Bruno Mars",
+])
+def test_collaboration_separators_with_apple_duration(artist):
+    track = {**TRACK, "duration": 250}
+    metadata = {**META, "artist": artist, "duration_ms": 251668}
+    matcher = MetadataCatalogMatcher(make_deezer(track))
+    assert matcher.match(metadata, require_duration=True) == track
+
+
+def test_ampersand_requires_both_performer_credits():
+    track = {
+        **TRACK,
+        "contributors": [{"name": "Lady Gaga", "role": "Main"}],
+    }
+    metadata = {**META, "artist": "Lady Gaga & Bruno Mars"}
+    with pytest.raises(SongNotFoundException):
+        MetadataCatalogMatcher(make_deezer(track)).match(metadata)
+
+
+def test_ampersand_inside_exact_band_name_is_preserved():
+    track = {
+        **TRACK,
+        "artist": {"name": "Simon & Garfunkel"},
+        "contributors": None,
+    }
+    metadata = {**META, "artist": "Simon & Garfunkel"}
+    assert MetadataCatalogMatcher(make_deezer(track)).match(metadata) == track

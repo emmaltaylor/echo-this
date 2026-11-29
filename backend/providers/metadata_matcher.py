@@ -33,7 +33,7 @@ def _artist_matches(track, artist):
     if primary and primary == _normal(artist):
         return True
 
-    expected = {_normal(name) for name in artist.split(",")}
+    expected = {_normal(name) for name in re.split(r"\s*,\s*|\s+&\s+", artist)}
     if len(expected) < 2 or "" in expected or primary not in expected:
         return False
 
