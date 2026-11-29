@@ -1,0 +1,16 @@
+{
+  "checked_at": "2026-11-29T21:30:33.391220+00:00",
+  "service": "Spotify",
+  "authentication_status": 200,
+  "track_lookup_status": 200,
+  "metadata": {
+    "id": "5ChkMS8OtdzJeqyybCc9R5",
+    "title": "Billie Jean",
+    "artists": [
+      "Michael Jackson"
+    ],
+    "isrc": "USSM19902991",
+    "duration_ms": 293826,
+    "url": "https://open.spotify.com/track/5ChkMS8OtdzJeqyybCc9R5"
+  }
+}

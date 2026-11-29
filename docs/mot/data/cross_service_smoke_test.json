@@ -1,0 +1,100 @@
+{
+  "checked_at": "2026-11-29T21:17:27.553498+00:00",
+  "checks": [
+    {
+      "service": "Spotify oEmbed",
+      "http_status": 200,
+      "response_fields": [
+        "height",
+        "html",
+        "iframe_url",
+        "provider_name",
+        "provider_url",
+        "thumbnail_height",
+        "thumbnail_url",
+        "thumbnail_width",
+        "title",
+        "type",
+        "version",
+        "width"
+      ],
+      "metadata": {
+        "title": "Billie Jean",
+        "author_name": null,
+        "provider_name": "Spotify"
+      }
+    },
+    {
+      "service": "YouTube oEmbed",
+      "http_status": 200,
+      "response_fields": [
+        "author_name",
+        "author_url",
+        "height",
+        "html",
+        "provider_name",
+        "provider_url",
+        "thumbnail_height",
+        "thumbnail_url",
+        "thumbnail_width",
+        "title",
+        "type",
+        "version",
+        "width"
+      ],
+      "metadata": {
+        "title": "Michael Jackson - Billie Jean (Official Video)",
+        "author_name": "michaeljacksonVEVO",
+        "provider_name": "YouTube"
+      }
+    },
+    {
+      "service": "Apple catalog search",
+      "http_status": 200,
+      "response_fields": [
+        "resultCount",
+        "results"
+      ],
+      "results": [
+        {
+          "kind": "song",
+          "trackId": 269573364,
+          "trackName": "Billie Jean",
+          "artistName": "Michael Jackson",
+          "trackViewUrl": "https://music.apple.com/us/album/billie-jean/269572838?i=269573364&uo=4"
+        },
+        {
+          "kind": "song",
+          "trackId": 159293848,
+          "trackName": "Billie Jean (Single Version)",
+          "artistName": "Michael Jackson",
+          "trackViewUrl": "https://music.apple.com/us/album/billie-jean-single-version/159292399?i=159293848&uo=4"
+        },
+        {
+          "kind": "song",
+          "trackId": 6831045115,
+          "trackName": "Billie Jean",
+          "artistName": "Midnite String Quartet",
+          "trackViewUrl": "https://music.apple.com/us/album/billie-jean/6831044991?i=6831045115&uo=4"
+        }
+      ]
+    },
+    {
+      "service": "Apple ID lookup",
+      "http_status": 200,
+      "response_fields": [
+        "resultCount",
+        "results"
+      ],
+      "results": [
+        {
+          "kind": "song",
+          "trackId": 269573364,
+          "trackName": "Billie Jean",
+          "artistName": "Michael Jackson",
+          "trackViewUrl": "https://music.apple.com/us/album/billie-jean/269572838?i=269573364&uo=4"
+        }
+      ]
+    }
+  ]
+}
