@@ -131,3 +131,57 @@ def test_malformed_json():
     with http:
         with pytest.raises(ExternalServiceException):
             client.get_producers(ISRC)
+
+
+def test_retries_503_then_recovers():
+    calls = []
+
+    def respond(request):
+        calls.append(request.url.path)
+        if len(calls) == 1:
+            return httpx.Response(503)
+        if "/isrc/" in request.url.path:
+            return httpx.Response(
+                200, json={"recordings": [{"id": MBID}]}
+            )
+        return httpx.Response(200, json={"relations": [
+            {"type": "producer", "artist": {"name": "Quincy Jones"}}
+        ]})
+
+    http, client, timer = setup_client(respond)
+    with http:
+        assert client.get_producers(ISRC) == ("Quincy Jones",)
+    assert len(calls) == 3
+
+
+def test_persistent_outage_is_bounded_and_pauses_further_calls():
+    calls = []
+
+    def respond(request):
+        calls.append(request.url.path)
+        return httpx.Response(503)
+
+    http, client, timer = setup_client(respond)
+    with http:
+        with pytest.raises(ExternalServiceException):
+            client.get_producers(ISRC)
+        with pytest.raises(ExternalServiceException):
+            client.get_producers(ISRC)
+    assert len(calls) == 3
+
+
+def test_long_retry_after_does_not_retry_early():
+    calls = []
+
+    def respond(request):
+        calls.append(request.url.path)
+        return httpx.Response(429, headers={"Retry-After": "60"})
+
+    http, client, timer = setup_client(respond)
+    with http:
+        with pytest.raises(ExternalServiceException):
+            client.get_producers(ISRC)
+        timer.now = 59
+        with pytest.raises(ExternalServiceException):
+            client.get_producers(ISRC)
+    assert len(calls) == 1

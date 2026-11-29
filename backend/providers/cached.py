@@ -47,7 +47,7 @@ class CachedMusicProvider(MusicDataProvider):
 
             value = load()
             self._entries[key] = (
-                self.clock() + self.ttl, deepcopy(value)
+                self.clock() + self._result_ttl(value), deepcopy(value)
             )
             while len(self._entries) > self.max_entries:
                 self._entries.popitem(last=False)
@@ -74,3 +74,14 @@ class CachedMusicProvider(MusicDataProvider):
             ("peers", song.id),
             lambda: self.provider.get_playlist_peers(song),
         )
+
+    def _result_ttl(self, value):
+        from backend.models import Song
+
+        songs = value if isinstance(value, list) else [value]
+        if any(
+            isinstance(song, Song) and not song.producers
+            for song in songs
+        ):
+            return min(self.ttl, 15)
+        return self.ttl

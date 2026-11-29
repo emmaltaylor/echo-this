@@ -80,3 +80,15 @@ def test_different_sources_have_separate_entries():
     cache.find_candidates(SOURCE)
     cache.find_candidates(CANDIDATE)
     assert raw.find_candidates.call_count == 2
+
+
+def test_unavailable_producers_have_short_cache_lifetime():
+    now = [0]
+    raw, cache = setup_cache(ttl=900, clock=lambda: now[0])
+    cache.resolve_song("https://example.test/song")
+    now[0] = 14
+    cache.resolve_song("https://example.test/song")
+    assert raw.resolve_song.call_count == 1
+    now[0] = 15
+    cache.resolve_song("https://example.test/song")
+    assert raw.resolve_song.call_count == 2
