@@ -102,3 +102,62 @@ class DeezerClient:
             raise ExternalServiceException("Unexpected Deezer search results")
 
         return tracks[:limit]
+
+    def search_playlists(self, title: str, limit: int = 3) -> list[dict]:
+        """Search playlist names; results do not prove song membership."""
+        if (
+            isinstance(limit, bool)
+            or not isinstance(limit, int)
+            or not 1 <= limit <= 10
+        ):
+            raise ValueError("playlist search limit must be from 1 to 10")
+
+        if not isinstance(title, str) or not title.strip():
+            return []
+
+        payload = self._get(
+            "/search/playlist", {"q": title.strip(), "limit": limit}
+        )
+        playlists = payload.get("data")
+        if (
+            not isinstance(playlists, list)
+            or any(not isinstance(item, dict) for item in playlists)
+        ):
+            raise ExternalServiceException(
+                "Unexpected Deezer playlist results"
+            )
+        return playlists[:limit]
+
+    def get_playlist_tracks(self, playlist_id, *, index=0, limit=100) -> dict:
+        """Read one track page. Callers must bound and verify their scan."""
+        identifier = str(playlist_id)
+        if (
+            not identifier.isascii()
+            or not identifier.isdigit()
+            or int(identifier) < 1
+        ):
+            raise ValueError("playlist_id must be a positive integer")
+
+        if isinstance(index, bool) or not isinstance(index, int) or index < 0:
+            raise ValueError("index must be a nonnegative integer")
+
+        if (
+            isinstance(limit, bool)
+            or not isinstance(limit, int)
+            or not 1 <= limit <= 100
+        ):
+            raise ValueError("page limit must be from 1 to 100")
+
+        payload = self._get(
+            f"/playlist/{int(identifier)}/tracks",
+            {"index": index, "limit": limit},
+        )
+        tracks = payload.get("data")
+        if (
+            not isinstance(tracks, list)
+            or any(not isinstance(track, dict) for track in tracks)
+        ):
+            raise ExternalServiceException(
+                "Unexpected Deezer playlist tracks"
+            )
+        return payload

@@ -99,3 +99,60 @@ def test_malformed_json():
     )) as http:
         with pytest.raises(ExternalServiceException):
             DeezerClient(http).get_track(1)
+
+
+def test_playlist_search_request():
+    def respond(request):
+        assert request.url.path == "/search/playlist"
+        assert request.url.params["q"] == "Billie Jean"
+        assert request.url.params["limit"] == "3"
+        return httpx.Response(
+            200, json={"data": [{"id": 123, "title": "Example"}]}
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        playlists = DeezerClient(http).search_playlists("Billie Jean")
+        assert playlists[0]["id"] == 123
+
+
+@pytest.mark.parametrize("index", [0, 100])
+def test_playlist_page_preserves_pagination(index):
+    def respond(request):
+        assert request.url.path == "/playlist/123/tracks"
+        assert request.url.params["index"] == str(index)
+        assert request.url.params["limit"] == "100"
+        return httpx.Response(200, json={
+            "data": [{"id": 42}],
+            "next": "https://api.deezer.com/example",
+        })
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as http:
+        page = DeezerClient(http).get_playlist_tracks(123, index=index)
+        assert page["data"] == [{"id": 42}]
+        assert page["next"]
+
+
+def test_empty_playlist_page():
+    with make_client({"data": []}) as http:
+        assert DeezerClient(http).get_playlist_tracks(123)["data"] == []
+
+
+@pytest.mark.parametrize("data", [None, {}, [None]])
+def test_malformed_playlist_page(data):
+    with make_client({"data": data}) as http:
+        with pytest.raises(ExternalServiceException):
+            DeezerClient(http).get_playlist_tracks(123)
+
+
+@pytest.mark.parametrize("status", [429, 503])
+def test_playlist_http_errors(status):
+    with make_client({}, status) as http:
+        with pytest.raises(ExternalServiceException):
+            DeezerClient(http).get_playlist_tracks(123)
+
+
+@pytest.mark.parametrize("identifier", ["../123", "0"])
+def test_invalid_playlist_id(identifier):
+    with make_client({}) as http:
+        with pytest.raises(ValueError):
+            DeezerClient(http).get_playlist_tracks(identifier)
