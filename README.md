@@ -20,3 +20,8 @@ Unlike traditional recommendation systems, Echo This explains why each song was 
 - **Recommendation Ranking:** Prioritize songs matching multiple criteria.
 - **Customizable Filters:** Filter recommendations by one or more match types.
 - **Adjustable Results:** Show 20 recommendations by default, with a user-adjustable maximum
+
+
+## Local setup and live APIs
+
+See [the setup guide](docs/LIVE_API_SETUP.md) for installation, private API configuration, demo and live server commands, supported links, limitations, and verification.

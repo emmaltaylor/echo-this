@@ -16,8 +16,8 @@ Date: 2026-11-29
 ## Limitations
 - Apple and YouTube identification uses metadata matching within a bounded
   Deezer search; it does not establish an authoritative cross-service identity.
-- Successful live matching for an additional Apple Music song remains
-  to be verified.
+- Live Apple Music identification and recommendations were verified for
+  Die With A Smile; broader catalog coverage remains limited.
 
 ## Successful live YouTube verification
 - URL: https://www.youtube.com/watch?v=kPa7bsKwL-c
@@ -37,4 +37,4 @@ Date: 2026-11-29
   against Deezer contributor credits.
 - Producer credits were displayed.
 - Missing-BPM and metadata-match warnings were displayed.
-- Recommendation results require separate visual confirmation.
+- Recommendation results were visually confirmed by Julian.
