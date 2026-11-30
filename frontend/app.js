@@ -371,6 +371,14 @@ function getErrorMessage(code, serverMessage) {
             "Something went wrong. Please try again later."
     };
 
+    if (
+        ["SONG_NOT_FOUND", "INVALID_URL"].includes(code)
+        && typeof serverMessage === "string"
+        && serverMessage.trim()
+    ) {
+        return serverMessage;
+    }
+
     if (Object.hasOwn(messages, code)) {
         return messages[code];
     }

@@ -1,4 +1,168 @@
 # Echo This — AI Agent Interaction Transcript
+
+# Person A — Julian Gomez
+## Data and External API Development
+
+AI assistant: ChatGPT  
+Development branch: julian-data-apis
+
+### Record format
+
+This section summarizes my AI-assisted development work.
+The prompts below are reconstructed examples based on the work completed,
+not a verbatim transcript. Implementation results are supported by the
+repository code, tests, API smoke-test files, and manual verification notes.
+
+### 1. Project Review and API Research
+
+Prompt:
+
+“I am Person A, responsible for data and external APIs. Review the project
+requirements, responsibility document, existing repository, and teammate
+updates. Identify what I need to implement and help me complete it in
+testable increments that remain compatible with the existing backend
+and frontend.”
+
+Work completed:
+
+- Reviewed the existing application and frontend/backend contract.
+- Evaluated API options for song identification, related tracks, BPM,
+  producer credits, and playlist relationships.
+- Tested Deezer, Last.fm, MusicBrainz, Spotify, Apple, and YouTube.
+- Saved sanitized API research results under docs/mot/data/.
+
+### 2. URL Validation and Provider Clients
+
+Prompt:
+
+“Implement validation for supported Spotify, Deezer, Apple Music, YouTube,
+and YouTube Music song URLs. Reject malformed or unsupported links.
+Build provider clients using the existing models and exception classes.
+Add offline unit tests with mocked responses for successful requests,
+missing data, malformed payloads, and external service failures.”
+
+Work completed:
+
+- Added supported-service URL validation.
+- Implemented external API clients and corresponding mocked tests.
+- Retrieved available BPM from Deezer.
+- Retrieved related-song candidates from Last.fm.
+- Used recording identifiers to retrieve producer credits from MusicBrainz.
+- Represented missing information as unavailable instead of inventing values.
+
+### 3. Playlist Verification
+
+Prompt:
+
+“Implement shared-playlist lookup using bounded public-playlist searches.
+Verify that a playlist contains the submitted recording before treating
+other tracks as peers. Do not infer membership from playlist titles.
+Test recording identity checks, pagination limits, and failure cases.”
+
+Work completed:
+
+- Added verified playlist-peer retrieval.
+- Bounded playlist searches, pagination, and track-detail requests.
+- Integrated playlist data with the existing matching rule.
+- Manually verified playlist-tagged recommendations for Billie Jean.
+
+### 4. Live Application Integration
+
+Prompt:
+
+“Connect the external providers to the existing recommendation pipeline
+while preserving demo mode. Keep credentials in a private .env file.
+Add caching, request throttling, and useful error handling. Test the
+complete resolver, provider, and endpoint boundary.”
+
+Work completed:
+
+- Added a live application factory.
+- Connected live data to the existing recommendation endpoint.
+- Added bounded caching and request throttling.
+- Added MusicBrainz retry and cooldown behavior for transient failures.
+- Shortened cache retention for results missing producer credits.
+- Fixed a missing resolver delegation method discovered during integration.
+
+### 5. Cross-Service Song Identification
+
+Prompt:
+
+“Support Spotify links using authenticated metadata and matching ISRCs.
+For Apple and YouTube links, use conservative catalog metadata matching.
+Preserve version distinctions, reject conflicting recording identifiers,
+and display a warning when identification relies on metadata.”
+
+Work completed:
+
+- Added Spotify authentication and track metadata retrieval.
+- Matched Spotify recordings to the catalog through ISRC.
+- Added Apple song metadata lookup.
+- Added YouTube video-title metadata extraction.
+- Added conservative title, artist, version, and available-duration checks.
+- Rejected ambiguous recording matches.
+- Updated the frontend to display specific song-identification errors.
+
+### 6. Debugging Collaboration Artist Names
+
+Prompt:
+
+“The YouTube link for Die With A Smile fails because YouTube lists
+‘Lady Gaga, Bruno Mars’ while Deezer lists ‘Lady Gaga’ as the main artist.
+Check detailed performer credits and support the collaboration only if
+both artists are verified. Also handle Apple’s ampersand-separated
+artist format without breaking exact band names.”
+
+Work completed:
+
+- Diagnosed the exact artist-string mismatch.
+- Verified collaborators against detailed catalog performer credits.
+- Supported comma-separated and spaced-ampersand collaborations.
+- Preserved exact artist names containing commas or ampersands.
+- Used the catalog artist for downstream recommendation lookups.
+- Added regression tests for verified and unverified collaborations.
+
+### 7. Manual Verification and Documentation
+
+Prompt:
+
+“Help me verify the live application using real song links. Explain
+missing-data warnings and investigate failures using diagnostic output.
+Document setup commands, credentials, provider responsibilities,
+supported link formats, and known limitations.”
+
+Work completed:
+
+- Verified Billie Jean through Deezer and Spotify.
+- Confirmed ambiguity handling for Apple and YouTube Billie Jean links.
+- Verified Die With A Smile through YouTube and Apple Music.
+- Confirmed that producer credits and recommendations appeared.
+- Confirmed that missing BPM and metadata-identification warnings appeared.
+- Updated provider attribution in the page footer.
+- Added the live API setup guide and verification notes.
+
+### Human Review and Verification
+
+I configured credentials locally, ran terminal commands and tests,
+started the application, tested real links, inspected results, and
+provided screenshots and diagnostic output.
+
+The assistant helped generate code, propose tests, interpret failures,
+and document the implementation. Changes were committed incrementally
+on my project branch.
+
+### Limitations
+
+- Apple and YouTube identification is metadata-based and may reject
+  otherwise valid links.
+- Producer credits and BPM are not available for every recording.
+- Playlist lookup searches a bounded sample rather than every playlist.
+- Live results depend on external service availability and catalog data.
+- Repository-wide test totals include existing teammate tests.
+- This retrospective summary does not replace a verbatim transcript
+  if the assignment specifically requires one.
+
+
 Person C: Frontend Development and Quality Assurance
 AI Agent: ChatGPT
 

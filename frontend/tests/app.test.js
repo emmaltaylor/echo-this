@@ -381,10 +381,10 @@ test("Unknown error code shows the backend's own message", function() {
     );
 });
 
-test("Known error code ignores the backend message", function() {
+test("Invalid URL shows backend guidance", function() {
     assertEqual(
-        getErrorMessage("INVALID_URL", "some other wording"),
-        "Please enter a valid song URL."
+        getErrorMessage("INVALID_URL", "Please share the song instead of the album."),
+        "Please share the song instead of the album."
     );
 });
 
@@ -401,6 +401,11 @@ test("Inherited property with a backend message uses the message", function() {
         "Backend text"
     );
 });
+    test("Ambiguous recording shows the backend guidance", function() {
+        const message = "Several recordings match this link. Please use a Spotify or Deezer song link.";
+        assertEqual(getErrorMessage("SONG_NOT_FOUND", message), message);
+    });
+
     showSummary();
 }
 

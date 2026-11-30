@@ -35,7 +35,7 @@ class Song:
     id: str
     title: str
     artist: str
-    bpm: int | None = None
+    bpm: float | None = None
     producers: tuple[str, ...] = ()
     external_url: str = ""
 

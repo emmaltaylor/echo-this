@@ -1,0 +1,56 @@
+{
+  "apple": {
+    "title": "Billie Jean",
+    "artist": "Michael Jackson",
+    "track_id": "269573364",
+    "duration_ms": 293802,
+    "source_url": "https://music.apple.com/us/album/billie-jean/269572838?i=269573364"
+  },
+  "deezer_candidates": [
+    {
+      "id": 4603408,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "version": "",
+      "duration_seconds": 293,
+      "isrc": "USSM19902991",
+      "bpm": 117.1
+    },
+    {
+      "id": 831313,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "version": "",
+      "duration_seconds": 293,
+      "isrc": "USSM19902991",
+      "bpm": null
+    },
+    {
+      "id": 555641,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "version": "",
+      "duration_seconds": 293,
+      "isrc": "USSM19902991",
+      "bpm": 117.1
+    },
+    {
+      "id": 14552224,
+      "title": "Immortal Megamix: Can You Feel It / Don't Stop 'Til You Get Enough / Billie Jean/Black or White (Immortal Version)",
+      "artist": "Michael Jackson",
+      "version": "(Immortal Version)",
+      "duration_seconds": 550,
+      "isrc": "USSM11105976",
+      "bpm": 126.8
+    },
+    {
+      "id": 8164626,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "version": "",
+      "duration_seconds": 294,
+      "isrc": "USSM18200001",
+      "bpm": 117.1
+    }
+  ]
+}

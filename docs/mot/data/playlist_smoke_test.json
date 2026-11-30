@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-11-29T20:58:03.056971+00:00",
+  "scope": "First 3 playlist search results; first 100 tracks per playlist",
+  "verified_source_track_ids": [
+    555641,
+    831313,
+    4603408
+  ],
+  "playlists": [
+    {
+      "id": 16019550683,
+      "title": "Billie Jean is the one",
+      "tracks_scanned": 43,
+      "more_pages_available": false,
+      "source_ids_found": [
+        831313
+      ],
+      "verified_source_present": true,
+      "sample_peers": [
+        {
+          "id": 3311528,
+          "title": "Straight Up",
+          "artist": "Paula Abdul"
+        },
+        {
+          "id": 983448,
+          "title": "What You Waiting For?",
+          "artist": "Gwen Stefani"
+        },
+        {
+          "id": 3960233,
+          "title": "Let's Groove",
+          "artist": "Earth, Wind & Fire"
+        },
+        {
+          "id": 541621992,
+          "title": "Celebration",
+          "artist": "Kool & The Gang"
+        },
+        {
+          "id": 4603404,
+          "title": "Thriller",
+          "artist": "Michael Jackson"
+        }
+      ]
+    },
+    {
+      "id": 15927328523,
+      "title": "Billie Jean",
+      "tracks_scanned": 100,
+      "more_pages_available": true,
+      "source_ids_found": [
+        831313
+      ],
+      "verified_source_present": true,
+      "sample_peers": [
+        {
+          "id": 907684,
+          "title": "Johnny B. Goode",
+          "artist": "Chuck Berry"
+        },
+        {
+          "id": 3217963741,
+          "title": "Hip\u00f3critas",
+          "artist": "Ponto De Equil\u00edbrio"
+        },
+        {
+          "id": 14957696,
+          "title": "Respeito pela mais bela",
+          "artist": "O Rappa"
+        },
+        {
+          "id": 60722933,
+          "title": "Candy Shop",
+          "artist": "50 Cent"
+        },
+        {
+          "id": 1141667,
+          "title": "Many Men (Wish Death)",
+          "artist": "50 Cent"
+        }
+      ]
+    },
+    {
+      "id": 16010776423,
+      "title": "Billie Jean",
+      "tracks_scanned": 1,
+      "more_pages_available": false,
+      "source_ids_found": [
+        831313
+      ],
+      "verified_source_present": true,
+      "sample_peers": []
+    }
+  ]
+}

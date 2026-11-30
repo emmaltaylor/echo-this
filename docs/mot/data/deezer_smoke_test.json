@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-11-29T19:54:00.588554+00:00",
+  "service": "Deezer",
+  "checks": [
+    {
+      "id": 4603408,
+      "status": 200,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "album": "Michael Jackson's This Is It",
+      "isrc": "USSM19902991",
+      "bpm": 117.1,
+      "link": "https://www.deezer.com/track/4603408"
+    },
+    {
+      "id": 831313,
+      "status": 200,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "album": "Thriller",
+      "isrc": "USSM19902991",
+      "bpm": 0,
+      "link": "https://www.deezer.com/track/831313"
+    },
+    {
+      "id": 555641,
+      "status": 200,
+      "title": "Billie Jean",
+      "artist": "Michael Jackson",
+      "album": "Thriller 25 Super Deluxe Edition",
+      "isrc": "USSM19902991",
+      "bpm": 117.1,
+      "link": "https://www.deezer.com/track/555641"
+    }
+  ],
+  "search_status": 200
+}

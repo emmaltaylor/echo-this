@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-11-29T20:13:52.374508+00:00",
+  "service": "Last.fm",
+  "artist": "Michael Jackson",
+  "track": "Billie Jean",
+  "http_status": 200,
+  "candidates": [
+    {
+      "title": "Beat It",
+      "artist": "Michael Jackson",
+      "mbid": "6da8fc30-eeff-4ac4-8b3a-fe2d3db6d65e",
+      "similarity": 1.0,
+      "url": "https://www.last.fm/music/Michael+Jackson/_/Beat+It"
+    },
+    {
+      "title": "Thriller",
+      "artist": "Michael Jackson",
+      "mbid": "0aacb5ac-043a-4744-809a-62bcec10975f",
+      "similarity": 0.882287,
+      "url": "https://www.last.fm/music/Michael+Jackson/_/Thriller"
+    },
+    {
+      "title": "Blame It on the Boogie",
+      "artist": "The Jacksons",
+      "mbid": "c57aafca-f136-45cf-956e-6dda33c36afb",
+      "similarity": 0.326432,
+      "url": "https://www.last.fm/music/The+Jacksons/_/Blame+It+on+the+Boogie"
+    },
+    {
+      "title": "Somebody's Watching Me",
+      "artist": "Rockwell",
+      "mbid": "07a2e11e-30be-44c7-9e97-ef12ff33720a",
+      "similarity": 0.225517,
+      "url": "https://www.last.fm/music/Rockwell/_/Somebody%27s+Watching+Me"
+    },
+    {
+      "title": "Take on Me",
+      "artist": "a-ha",
+      "mbid": "6a1016a7-90ca-4f3c-962c-83bd05758905",
+      "similarity": 0.216925,
+      "url": "https://www.last.fm/music/a-ha/_/Take+on+Me"
+    },
+    {
+      "title": "I'm Still Standing",
+      "artist": "Elton John",
+      "mbid": null,
+      "similarity": 0.191623,
+      "url": "https://www.last.fm/music/Elton+John/_/I%27m+Still+Standing"
+    },
+    {
+      "title": "Careless Whisper",
+      "artist": "George Michael",
+      "mbid": "52772dd5-944a-43bc-9766-098b6fbed182",
+      "similarity": 0.172499,
+      "url": "https://www.last.fm/music/George+Michael/_/Careless+Whisper"
+    },
+    {
+      "title": "I Wanna Dance with Somebody (Who Loves Me)",
+      "artist": "Whitney Houston",
+      "mbid": "9f334aaa-cbe6-4be1-aef3-bf8544e7f015",
+      "similarity": 0.171644,
+      "url": "https://www.last.fm/music/Whitney+Houston/_/I+Wanna+Dance+with+Somebody+(Who+Loves+Me)"
+    },
+    {
+      "title": "Girls Just Want to Have Fun",
+      "artist": "Cyndi Lauper",
+      "mbid": "bb88637b-bd26-4e3d-a8e6-a2498db5c98c",
+      "similarity": 0.169169,
+      "url": "https://www.last.fm/music/Cyndi+Lauper/_/Girls+Just+Want+to+Have+Fun"
+    },
+    {
+      "title": "Let's Groove",
+      "artist": "Earth, Wind & Fire",
+      "mbid": null,
+      "similarity": 0.155834,
+      "url": "https://www.last.fm/music/Earth,+Wind+&+Fire/_/Let%27s+Groove"
+    }
+  ]
+}

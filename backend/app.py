@@ -66,10 +66,11 @@ def create_app(
     provider: MusicDataProvider,
     criteria: list[MatchCriterion] | None = None,
     frontend_dir: Path | str | None = DEFAULT_FRONTEND_DIR,
+    validator=None,
 ) -> FastAPI:
     """Build the app around a provider. ``criteria`` defaults to producer, BPM and playlist."""
     criteria = criteria or [ProducerCriterion(), BpmCriterion(), PlaylistCriterion(provider)]
-    service = RecommendationService(provider, criteria)
+    service = RecommendationService(provider, criteria, validator=validator)
 
     app = FastAPI(title="Echo This", docs_url="/api/docs", openapi_url="/api/openapi.json", redoc_url=None)
     register_error_handlers(app)
