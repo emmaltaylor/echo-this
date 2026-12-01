@@ -1,0 +1,243 @@
+# Echo This Backend: Module of Thought (MoT) Worked Example
+
+Course: CS 4398, Advanced Software Engineering Project | Scope: backend Nico San Esteban | Methodology: Module of Thought | Prepared: November 20, 2026
+
+## Results at a Glance
+
+| Metric | Value |
+|---|---|
+| Increments | 15 |
+| Critical checkpoints (identified a priori) | 5 (33.3%) |
+| Tests executed | 371 |
+| Tests passed | 365 |
+| Tests not passing | 6 (all require the frontend folder, which was not present) |
+| Backend statement coverage | 100% (445 of 445 statements, pytest-cov) |
+| Increments Green | 14 of 15 |
+| Increment not verified | BE-15 (real browser integration) |
+
+## 1. Prompt 0: Master Context Document
+
+Load this document at the start of every development session.
+
+### 1.1 Domain Background and Theory
+
+Echo This accepts a song link and returns recommended songs, each tagged with the reasons it was chosen.
+
+- **Producer Match:** the songs share at least one producer. Names are compared ignoring case and extra whitespace.
+- **BPM Match:** tempos are within 5 BPM of each other, inclusive (team decision).
+- **Playlist Match:** the candidate appears in a playlist that also contains the submitted song.
+- **Ranking:** more match types first; ties in alphabetical order by title, then artist, then id, so the order is fully deterministic.
+- **Filtering:** multiple selected match types use AND logic. No selection means no filter.
+- **Limit:** 20 results by default, 80 maximum (larger requests are capped), applied after ranking and filtering.
+- **Never guess:** a tag is awarded only when the data needed for it exists and supports it (SRS 6.1).
+
+### 1.2 System Architecture Overview
+
+Pipeline for one submitted link:
+
+`validate -> identify song -> find candidates -> exclude source and duplicates -> evaluate every criterion -> keep songs with at least one tag -> rank -> filter -> limit`
+
+External music access goes only through a provider interface, so a music service can be swapped without touching the rest of the app (SRS 6.4). New match types are added as new criterion classes.
+
+### 1.3 Component Specifications
+
+| Component | Responsibility |
+|---|---|
+| `models.py` | Immutable `Song`, `MatchType`, `MatchTag`, `Recommendation`, `RecommendationResult` |
+| `exceptions.py` | Abstract `EchoThisException` and four subclasses, each with a user-friendly message |
+| `providers/base.py` | `MusicDataProvider` interface: `supports`, `resolve_song`, `find_candidates`, `get_playlist_peers` |
+| `criteria/` | `MatchCriterion` interface with `can_evaluate` and `evaluate`; Producer, BPM and Playlist implementations |
+| `ranking.py` | `Ranker`: deterministic ordering with a replaceable tie-breaker |
+| `filtering.py` | `RecommendationFilter`: AND filter that never mutates its input |
+| `settings.py` | `ResultSettings`: validated limit (default 20, max 80) |
+| `service.py` | `RecommendationService`: orchestrates the pipeline and isolates criterion failures |
+| `serializers.py` | Domain objects to the JSON contract |
+| `errors.py` | One JSON error shape for every failure; internal details are logged, never sent |
+| `app.py` | FastAPI app: `POST /api/recommendations`, `/api/health`, `/api/config`, static frontend |
+| `providers/demo.py` | In-memory fictional catalog so the app runs without a real music API |
+
+### 1.4 Performance Metrics and Thresholds
+
+Track for every increment: tests executed, passed and failed; pass percentage; regression results; requirements verified; defects found and resolved. Also track statement coverage for the whole backend.
+
+- **Green:** 100% of applicable tests pass.
+- **Yellow:** 80% to less than 100% pass.
+- **Red:** below 80% pass, or a critical failure.
+- An increment must be Green before the next one starts.
+- Response-time targets are pending API selection (SRS 6.3).
+
+### 1.5 Technical Constraints
+
+- Python 3.10 or later (the code uses `int | None` syntax), FastAPI, uvicorn; pytest, httpx and pytest-cov for testing.
+- No API credentials in code (SRS 6.5). Providers raise exceptions from `backend.exceptions` rather than leaking library errors.
+- `Song` is immutable. Missing values are `None` or empty, never `0` or a guess.
+- One capability per increment. Define tests before implementation. Preserve all previously verified behavior.
+- Record real results. Do not report unexecuted tests as passing.
+
+### 1.6 Dependencies and Prerequisites
+
+- **Person A:** real music API provider. Until it exists, `DemoProvider` stands in.
+- **Person C:** frontend, built against the shared JSON contract.
+- **Pending team decisions:** final external API, Playlist Match feasibility with real data, response-time targets.
+- The contract (field names, error codes, limits) must be agreed with Person C before the endpoint is finalized.
+
+### 1.7 Agent Development Instructions
+
+For every increment: (1) identify the capability and its dependencies; (2) identify the SRS requirements; (3) define expected behavior; (4) write test cases before implementation; (5) implement only the current capability; (6) run the new tests and all earlier tests; (7) record actual results; (8) fix failures before continuing. At critical checkpoints, also document risk, failure indicators, isolation test, mitigation and rollback. If something depends on another team member, name the dependency rather than silently making a permanent decision.
+
+## 2. Increment Plan
+
+| ID | Capability | Depends on | Critical | SRS |
+|---|---|---|---|---|
+| BE-01 | Domain model and exceptions | None | No | FR-6, FR-21, FR-22 |
+| BE-02 | Provider interface, fake provider, sample data | BE-01 | No | 6.4 |
+| BE-03 | Criterion interface and Producer criterion | BE-01, BE-02 | **Yes** | FR-9, 6.1, 6.4 |
+| BE-04 | BPM criterion | BE-03 | No | FR-9 |
+| BE-05 | Playlist criterion | BE-03 | **Yes** | FR-9, 6.1 |
+| BE-06 | Ranker | BE-01 | No | FR-14, FR-15 |
+| BE-07 | Filter | BE-01 | No | FR-16 to FR-19 |
+| BE-08 | Result settings | None | No | Team decision (20 / 80) |
+| BE-09 | Recommendation service pipeline | BE-02 to BE-08 | **Yes** | FR-3 to FR-15, FR-22, 6.1, 6.2 |
+| BE-10 | Serializers | BE-01 | No | JSON contract |
+| BE-11 | Error handling layer | BE-01 | No | FR-6, FR-21, FR-22, 6.2 |
+| BE-12 | API endpoint and request validation | BE-08 to BE-11 | **Yes** | FR-1 to FR-3, FR-21, JSON contract |
+| BE-13 | Demo provider and shipped demo app | BE-12 | No | 6.4 |
+| BE-14 | Full-stack integration tests (fake and demo providers) | BE-13 | No | FR-1 to FR-23, Use Cases 1 and 2 |
+| BE-15 | Real frontend integration and acceptance | BE-14, Person C | **Yes** | FR-1 to FR-23, Use Cases 1 to 3 |
+
+Five of fifteen increments (33.3%) were designated critical before execution.
+
+## 3. Critical Checkpoints
+
+### BE-03: Criterion Interface
+
+- **Risk:** the `can_evaluate` / `evaluate` shape is the extension point for every match type. A wrong shape forces rewrites of every criterion and of the service.
+- **Failure indicators:** a criterion needs provider internals; `evaluate` guesses when data is missing; a song matches itself.
+- **Isolation test:** test the Producer criterion alone against sample songs, with no service involved.
+- **Mitigation:** write the contract into the interface docstring (a tag only when the data exists and supports it) and verify it before BE-04 begins.
+- **Rollback:** revert the interface commit. No other criterion exists yet, so nothing else is affected.
+
+### BE-05: Playlist Criterion
+
+- **Risk:** playlist data may be unavailable or unreliable (SRS 2.5 and 7), and this is the only criterion that calls the provider during evaluation.
+- **Failure indicators:** a Playlist tag awarded without data; a crash when the provider is down; a match based on a playlist that does not contain the source.
+- **Isolation test:** evaluate against a fake provider with no playlists, with playlists that omit the source, and with chained playlists (a-b, b-c: a must not match c).
+- **Mitigation:** `can_evaluate` returns False when the source has no playlist peers, so the service can warn instead of guessing.
+- **Rollback:** remove the criterion from the default list in `create_app`; the other two criteria still work.
+
+### BE-09: Recommendation Service Pipeline
+
+- **Risk:** one failing criterion produces false, partial or inconsistent tags, or crashes the whole request (SRS 6.1 and 6.2).
+- **Failure indicators:** tags from a failed criterion remain on some songs but not others; a failed criterion is retried for every candidate; programming errors are silently swallowed.
+- **Isolation test:** test doubles that fail after N calls (`FlakyCriterion`) and that raise a non-external error (`CrashingCriterion`).
+- **Mitigation:** catch only `ExternalServiceException`; drop the failing criterion from the active set; strip its tags from every recommendation; add one warning. Failures in identifying the song or finding candidates still raise.
+- **Rollback:** restore the last service version that passed BE-01 to BE-08 regression. Criteria are untouched because the service is their only caller.
+
+### BE-12: API Endpoint
+
+- **Risk:** JSON shape or status codes drift from the contract, breaking the frontend.
+- **Failure indicators:** wrong field names (`song_url`, lowercase `filters`, `url`); unknown producers returned as an empty array instead of null; internal details in error messages; wrong status codes.
+- **Isolation test:** drive the endpoint with a test client and a fake provider, with no frontend involved.
+- **Mitigation:** contract version 1.0 reviewed by both Person B and Person C; the request model is loosely typed on purpose so every bad input gets a friendly error.
+- **Rollback:** restore the last endpoint version that passed the contract tests. The service API stays unchanged.
+
+### BE-15: Real Frontend Integration
+
+- **Risk:** the real browser and real server fail together even though every unit test is green.
+- **Failure indicators:** failed requests; wrong response parsing; limit mismatch between frontend and backend; a loading indicator that never disappears.
+- **Isolation test:** BE-14 backend integration tests first, then the frontend JavaScript unit page, then the browser test.
+- **Mitigation:** both sides follow the same contract; the frontend keeps a `?mock=NAME` mode; the demo provider removes the dependency on Person A.
+- **Rollback:** the frontend falls back to its verified mock-data mode.
+
+## 4. Increment Prompts
+
+**BE-01: Domain model and exceptions.** Create immutable `Song` (reject empty id or title, reject non-positive BPM, store producers as a tuple), `MatchType` with display labels, `MatchTag`, `Recommendation` (distinct-type counting, AND check) and `RecommendationResult`. Add an abstract exception base with four subclasses carrying user-friendly messages. Do not implement criteria or any network access. *Tests:* `test_models.py`.
+
+**BE-02: Provider interface, fake provider, sample data.** Define the abstract `MusicDataProvider`. Build a `FakeProvider` that can simulate a full outage or a failure of one named method. Build sample songs where each candidate exercises exactly one rule. *Tests:* `test_fake_provider.py`.
+
+**BE-03: Criterion interface and Producer criterion (critical).** Define `MatchCriterion`. Implement producer matching, ignoring case and spacing, never matching a song to itself, and reporting `can_evaluate` False when either song lacks producer data. *Tests:* `test_producer_criterion.py`.
+
+**BE-04: BPM criterion.** Match within a configurable tolerance (default 5, inclusive, negative rejected). Test the boundaries at 114, 115, 125 and 126 around 120. *Tests:* `test_bpm_criterion.py`.
+
+**BE-05: Playlist criterion (critical).** Match when the candidate shares a playlist with the source, using provider data. Cannot evaluate without playlist data for the source. Then run all three rules together over the sample data and check every candidate gets exactly the expected tags. *Tests:* `test_playlist_criterion.py`, `test_all_rules_together.py`.
+
+**BE-06: Ranker.** Sort by match count descending, then title ignoring case, then artist, then id. Never modify the input. *Tests:* `test_ranker.py`.
+
+**BE-07: Filter.** Keep only recommendations that carry every selected type. Empty or None means no filter. Preserve order and never modify the input. *Tests:* `test_filter.py`.
+
+**BE-08: Result settings.** Default 20, cap at 80, reject values below 1, non-integers and booleans, both through `from_value` and direct construction. *Tests:* `test_settings.py`.
+
+**BE-09: Recommendation service pipeline (critical).** Implement the pipeline in Section 1.2. Validate links (malformed versus unsupported). Raise for failures to identify the song or find candidates. Treat a criterion failure as a warning, never a false match. Allow a custom ranker, filter and validator. *Tests:* `test_service.py`, `test_service_extra.py`.
+
+**BE-10: Serializers.** Output exactly the contract fields: lowercase tag names in a stable display order, `url` for the song link, null (never an empty list) for unknown producers, optional `count`, `message` and `applied`. Match tag explanations are not sent. *Tests:* `test_serializers.py`.
+
+**BE-11: Error handling layer.** Map each domain exception to a status and code (400 INVALID_URL, 400 UNSUPPORTED_SERVICE, 404 SONG_NOT_FOUND, 502 DATA_RETRIEVAL_FAILED). Return one JSON shape for every failure, log internal detail, never send it. Return friendly HTML for missing pages outside `/api`. *Tests:* `test_errors.py`.
+
+**BE-12: API endpoint (critical).** Expose `POST /api/recommendations` with hand-checked, loosely typed input so that every bad value gets a friendly error (INVALID_URL, INVALID_FILTER, INVALID_LIMIT, INVALID_REQUEST). Add `/api/health`, `/api/config`, and serve the frontend folder when it exists. *Tests:* `test_api.py`.
+
+**BE-13: Demo provider and shipped app.** Build a fictional in-memory catalog covering all three tag types, songs with missing data, and a song in no playlist. Wire it into `main.py` so the app runs with no external API. *Tests:* `test_demo_provider.py`, and the API-level tests in `test_demo_app.py`.
+
+**BE-14: Full-stack integration tests.** Send real HTTP requests through the whole stack: a complete user journey, every one of the 8 filter combinations, no-result cases, partial data, outages and recovery, determinism, parallel requests, large catalogs, Unicode, and invariants for every demo song and every filter subset. *Tests:* `test_integration.py`.
+
+**BE-15: Real frontend integration (critical).** Serve the real frontend from the backend and test it in a browser: frontend unit page, search with filters and limit, friendly errors, missing data warnings. *Tests:* `test_e2e_browser.py`, plus the frontend-serving checks in `test_demo_app.py`.
+
+## 5. Verification Matrix
+
+Thresholds from Section 1.4. Pass rate = passed / executed. Results are from the actual run on November 30, 2026.
+
+| Increment | Executed | Passed | Failed | Pass rate | Status |
+|---|---|---|---|---|---|
+| BE-01 | 18 | 18 | 0 | 100% | Green |
+| BE-02 | 7 | 7 | 0 | 100% | Green |
+| BE-03 (critical) | 7 | 7 | 0 | 100% | Green |
+| BE-04 | 15 | 15 | 0 | 100% | Green |
+| BE-05 (critical) | 19 | 19 | 0 | 100% | Green |
+| BE-06 | 6 | 6 | 0 | 100% | Green |
+| BE-07 | 6 | 6 | 0 | 100% | Green |
+| BE-08 | 18 | 18 | 0 | 100% | Green |
+| BE-09 (critical) | 52 | 52 | 0 | 100% | Green |
+| BE-10 | 7 | 7 | 0 | 100% | Green |
+| BE-11 | 14 | 14 | 0 | 100% | Green |
+| BE-12 (critical) | 52 | 52 | 0 | 100% | Green |
+| BE-13 | 13 | 13 | 0 | 100% | Green |
+| BE-14 | 131 | 131 | 0 | 100% | Green |
+| BE-15 (critical) | 6 | 0 | 6 | 0% | Red: not verified in this run |
+| **Total** | **371** | **365** | **6** | **98.4%** | |
+
+### Reading the BE-15 result honestly
+
+All six BE-15 tests failed in this run: two return 404 for the front page and favicon, and four time out waiting for the page element `#song-url`. Both symptoms match the frontend folder being absent from the rebuilt copy, but that is an inference. These tests have **not** been shown to pass against the real frontend by this run. Under the Prompt 0 rule, BE-15 therefore stays Red until they are executed with the frontend present.
+
+Separately, the frontend developer's own verification log records 33 of 33 JavaScript unit tests passing and INC-01 to INC-10 Green, with INC-11 (backend integration) and INC-12 (acceptance) still Pending. Those figures come from that log and were not re-run here.
+
+### Coverage
+
+Statement coverage of the backend package was 100% (445 of 445 statements). Coverage shows every line was executed by some test; it does not show that every behavior is asserted.
+
+## 6. Changes Visible in the Final Code
+
+No defect log survives, but the final code and tests show where plans changed. In a live MoT each of these would be a defect-log or decision entry.
+
+1. **Unsupported versus malformed links.** `UnsupportedServiceException` was added as a subclass of `InvalidUrlException` so older callers still work, matching the contract's separate INVALID_URL and UNSUPPORTED_SERVICE codes.
+2. **Result limit.** The frontend planned provisional limits of 10, 20, 30 and 50; the team settled on a default of 20 and a maximum of 80. The contract resolves this by having the frontend request 80 once and filter and limit in the browser.
+3. **Extra error codes.** INVALID_LIMIT, INVALID_FILTER, INVALID_REQUEST and NOT_FOUND / METHOD_NOT_ALLOWED were added by the backend beyond the contract's first list.
+4. **No partial labels.** A test named `test_criterion_failing_midway_leaves_no_partial_tags` suggests the first version of the service could leave a criterion half-applied after a mid-run failure, which is exactly the BE-09 risk.
+
+## 7. Known Limitations and Open Items
+
+- No real music API provider is included; all results come from fictional demo data or fake providers.
+- `PlaylistCriterion` asks the provider for the source song's playlist peers on every candidate evaluation. This is harmless for the in-memory demo but would multiply external calls with a real API and its rate limits; a per-request cache would be a natural follow-up increment.
+- Response-time requirements remain undefined (SRS 6.3).
+- BE-15 needs to be re-run with the frontend present before the project can claim full end-to-end verification.
+
+## 8. How This Example Maps to the MoT Framework
+
+| MoT element | Where it appears |
+|---|---|
+| Master prompt (Prompt 0) | Section 1 |
+| 10 to 20 atomic increments | Section 2 (15) |
+| 20 to 40% critical, identified a priori | Section 3 (5 of 15 = 33.3%) |
+| One capability per increment with explicit verification | Section 4 |
+| Quantitative tracking with thresholds | Section 5 |
+| Systematic isolation and rollback | Section 3, per checkpoint |
+| Honest reporting of unexecuted or failing tests | BE-15 in Section 5 |
