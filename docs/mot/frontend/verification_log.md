@@ -29,8 +29,8 @@ Unexecuted tests must not be counted as passing.
 | INC-08 | 7 | 7 | 0 | 100% | Green |
 | INC-09 | 8 | 8 | 0 | 100% | Green |
 | INC-10 | 12 | 12 | 0 | 100% | Green |
-| INC-11 | 0 | 0 | 0 | N/A | Pending |
-| INC-12 | 0 | 0 | 0 | N/A | Pending |
+| INC-11 | 8 | 8 | 0 | 100% | Partial |
+| INC-12 | 6 | 6 | 0 | 100% | Partial|
 
 ## Detailed Verification Records
 
@@ -58,7 +58,8 @@ Critical checkpoints will additionally include:
 ## Defect Log
 
 | Defect ID | Increment | Description | Resolution | Status |
-|---|---|---|---|---|
+| D-01 | INC-05 | Recommendation styling initially failed | CSS inspection and browser refresh; retest passed | Resolved |
+| D-02 | INC-11 | Shortened Deezer share URLs rejected | Standard track URL used as workaround | Open |
 
 ## Verification Evidence
 
@@ -622,3 +623,113 @@ Automated tests cover core frontend logic.
 DOM behavior is primarily verified through manual tests.
 Live backend integration and end-to-end acceptance
 testing remain pending.
+
+## INC-11: Backend Integration
+
+Date: November 30, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T11-01 | Frontend loads through the backend server | PASS |
+| T11-02 | Demo song submission returns recommendations | PASS |
+| T11-03 | Live Deezer song submission succeeds | PASS |
+| T11-04 | Live song metadata displays correctly | PASS |
+| T11-05 | Live recommendations and match tags display | PASS |
+| T11-06 | Producer and BPM filters work with live data | PASS |
+| T11-07 | Unsupported URLs display an error | PASS |
+| T11-08 | Recommended song links open correctly | PASS |
+
+### Verification Method
+
+- Manual end-to-end browser testing.
+- Demo and live backend testing.
+- Real music API response testing.
+- Recommendation filtering and external link testing.
+- Invalid and unsupported URL testing.
+
+### Integration Results
+
+Successfully integrated the frontend, backend,
+and external music API components.
+
+Live testing was performed using Billie Jean
+by Michael Jackson and Get Lucky by Daft Punk.
+
+Both submissions successfully returned song
+metadata and recommendations.
+
+### Results
+
+- Tests passed: 8/8
+- Pass rate: 100%
+- Checkpoint status: GREEN (tested scope)
+
+### Evidence
+
+See docs/mot/integration/evidence/
+
+### Limitations
+
+- Spotify credentials have not been configured locally.
+- Shortened Deezer share URLs are not supported.
+- Live playlist matching requires additional verification.
+
+## INC-12: Acceptance Testing and Documentation
+
+Date: November 30, 2026
+
+| Test ID | Description | Result |
+|---|---|---|
+| T12-01 | Integrated Python test suite passes without failures | PASS |
+| T12-02 | Automated frontend test suite passes | PASS |
+| T12-03 | End-to-end demo submission works | PASS |
+| T12-04 | Multiple real song submissions work | PASS |
+| T12-05 | Live recommendation filtering works | PASS |
+| T12-06 | Invalid and unsupported inputs are handled gracefully | PASS |
+
+### Verification Method
+
+- Automated Python regression testing using pytest.
+- Automated JavaScript testing using the browser test runner.
+- Manual end-to-end acceptance testing.
+- Real song URL submission testing.
+- Screenshot collection and documentation review.
+
+### Automated Regression Testing Results
+
+| Test Suite | Passed | Failed | Skipped |
+|---|---|---|---|
+| Python | 597 | 0 | 1 |
+| JavaScript | 41 | 0 | 0 |
+| Total | 638 | 0 | 1 |
+
+### Results
+
+- Acceptance checks passed: 6/6
+- Pass rate: 100%
+- Checkpoint status: GREEN (tested scope)
+
+### Evidence
+
+- Integration testing screenshots.
+- Automated Python test results.
+- Automated JavaScript test results.
+- Live song metadata and recommendation screenshots.
+
+Evidence is stored in docs/mot/integration/evidence/.
+
+### Outstanding Limitations
+
+- Spotify credential configuration and testing.
+- Shortened Deezer URL support.
+- Additional live playlist matching verification.
+- Final documentation review before submission.
+
+### Conclusion
+
+The integrated application successfully demonstrated
+its core functionality through automated and manual
+testing.
+
+All executed acceptance checks passed.
+Remaining unexecuted checks are not counted as passing.
