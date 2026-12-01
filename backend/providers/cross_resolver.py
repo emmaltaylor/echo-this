@@ -1,5 +1,7 @@
 """Resolve Spotify links through a verified cross-catalog ISRC match."""
 
+from backend.providers.youtube_song import resolve_youtube_song
+
 from dataclasses import replace
 import re
 from urllib.parse import urlsplit
@@ -65,7 +67,7 @@ class CrossServiceSongResolver:
             host in {"youtube.com", "www.youtube.com", "music.youtube.com", "youtu.be"}
             and self.youtube is not None
         ):
-            return self._resolve_metadata(self.youtube.get_metadata(url))
+            return resolve_youtube_song(self, self.youtube.get_metadata(url))
         if host != "open.spotify.com" or self.spotify is None:
             raise UnsupportedServiceException()
 
