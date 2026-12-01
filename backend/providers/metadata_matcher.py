@@ -67,7 +67,12 @@ class MetadataCatalogMatcher:
             )
 
         title, artist = metadata["title"], metadata["artist"]
-        candidates = self.deezer.search_tracks(title, artist, limit=10)
+        # Simplify discovery only; full titles remain mandatory below.
+        search_title = re.sub(
+            r"\s*[\(\[](?:(?:feat|ft)\.?|featuring)\s+[^)\]]+[\)\]]\s*$",
+            "", title, flags=re.IGNORECASE,
+        ).strip() or title
+        candidates = self.deezer.search_tracks(search_title, artist, limit=10)
         groups, seen = {}, set()
         incomplete = False
 
