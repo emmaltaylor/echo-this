@@ -2361,3 +2361,18 @@ docs/mot/frontend/evidence/frontend-unit-tests.png
 
 
 You can also take a full-page screenshot using Edge's screenshot feature if you want to capture every test.
+
+## Person A follow-up — December 1, 2026
+
+A live YouTube request failed after Last.fm began requiring Pro for the
+related-song method. Julian supplied HTTP traces and the API error response,
+then tested Deezer artist-track availability.
+
+The assistant helped implement a Deezer candidate client, remove the live
+Last.fm dependency, and add regression tests. An initial replacement script
+stopped because the merged source used different formatting; it was corrected
+after Julian shared the relevant source.
+
+Julian confirmed 612 passing tests and a live 7 Summers request returning
+14 recommendations. Candidate discovery is now artist-focused; the existing
+producer, BPM, and playlist rules still determine which results appear.

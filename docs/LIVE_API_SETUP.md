@@ -14,24 +14,23 @@ On subsequent runs, activate the existing environment; do not recreate it.
 
 ## Private configuration
 
-Copy `.env.example` to `.env` only if `.env` does not already exist.
-Keep real credentials in `.env`. The committed `.env.example` must contain
-placeholders only.
+Live mode no longer requires a Last.fm API key or subscription.
+
+Keep private credentials in `.env`. Copy `.env.example` only when creating
+a new configuration; do not overwrite an existing `.env`.
 
 Configuration:
-- LASTFM_API_KEY: required for live recommendations.
-- SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET: optional, but both must be
-  supplied to enable Spotify links.
-- MUSICBRAINZ_USER_AGENT: identifies this application to MusicBrainz.
-- ECHO_MAX_CANDIDATES: optional; defaults to 20, allowed range 1–80.
-  Increasing it increases external requests and response time.
+- SPOTIFY_CLIENT_ID and SPOTIFY_CLIENT_SECRET: optional; both are required
+  to enable Spotify links.
+- MUSICBRAINZ_USER_AGENT: identifies the application to MusicBrainz.
+- ECHO_MAX_CANDIDATES: defaults to 20; allowed range 1–80. Higher values
+  increase external requests and response time.
 
-The current integration does not use ODESLI_API_KEY or GETSONGBPM_API_KEY.
-Deezer, Apple iTunes lookup, and YouTube oEmbed do not require keys in
-this implementation.
+The live factory does not use LASTFM_API_KEY, ODESLI_API_KEY, or
+GETSONGBPM_API_KEY. Existing unused entries may remain in your private file.
 
 Environment variables take precedence over `.env`.
-Restart the live server after changing credentials or configuration.
+Restart the server after changing configuration.
 
 ## Demo mode
 
@@ -84,15 +83,22 @@ instrumental are not discarded to force a match.
 
 ## Data sources
 
-- Deezer: track metadata, ISRC, available BPM and public playlists.
-- Last.fm: similar-song candidates.
-- MusicBrainz: producer relationships associated with an ISRC recording.
+- Deezer: catalog metadata, available BPM, public playlists, and artist
+  top tracks used as recommendation candidates.
+- MusicBrainz: producer credits.
 - Spotify: authenticated track metadata.
 - Apple iTunes: song metadata lookup.
 - YouTube oEmbed: video metadata.
 
-Recommendations must satisfy at least one of the application's match rules.
-Similar-song candidates alone do not guarantee a displayed recommendation.
+Candidate discovery now uses the source artist's top tracks. It does not
+provide Last.fm-style similar-song discovery and can produce a narrower,
+artist-focused result set.
+
+Candidates still require a producer, BPM, or verified playlist match to
+appear. Sharing an artist alone does not qualify a recommendation.
+
+The original Last.fm client and tests remain as historical implementation
+work, but the current live factory does not call Last.fm.
 
 ## Limits and missing data
 
