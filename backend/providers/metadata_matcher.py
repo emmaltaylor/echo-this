@@ -122,7 +122,7 @@ class MetadataCatalogMatcher:
                 if seconds is None:
                     incomplete = True
                     continue
-                if abs(seconds * 1000 - target_duration) > 2000:
+                if abs(seconds * 1000 - target_duration) > 3000:
                     continue
 
             value = track.get("isrc")
