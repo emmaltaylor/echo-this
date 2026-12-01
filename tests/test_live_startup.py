@@ -18,10 +18,12 @@ def env_file(tmp_path, monkeypatch):
     return path
 
 
-def test_missing_key_is_clear(env_file):
-    env_file.write_text("LASTFM_API_KEY=\n")
-    with pytest.raises(RuntimeError, match="LASTFM_API_KEY"):
-        create_live_app(env_file)
+def test_live_startup_without_lastfm_key(env_file):
+    env_file.write_text("")
+    app = create_live_app(env_file)
+    with TestClient(app) as client:
+        assert client.get("/api/health").status_code == 200
+    assert app.state.music_http.is_closed
 
 
 def test_startup_config_and_shutdown_without_api_calls(env_file, monkeypatch):

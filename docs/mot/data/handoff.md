@@ -74,3 +74,9 @@ Fixes are on the contribution branch; merge status must be checked separately.
 Review and merge the contribution branch through a pull request.
 Retest after resolving any merge conflicts.
 Complete the team's overall acceptance-test and submission requirements.
+
+## December 1 candidate-source update
+The current live factory uses Deezer artist-track candidates instead of
+Last.fm. A Last.fm key is no longer required.
+See deezer_candidates_verification.md for the change, test results,
+live verification, and artist-diversity limitation.
