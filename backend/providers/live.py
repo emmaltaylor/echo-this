@@ -7,6 +7,7 @@ from backend.exceptions import (
     InvalidUrlException,
     SongNotFoundException,
 )
+from backend.providers.playlists import _identity
 from backend.models import Song
 from backend.providers.base import MusicDataProvider
 from backend.url_validator import UrlValidator
@@ -43,12 +44,17 @@ class LiveMusicProvider(MusicDataProvider):
         return self.resolver.resolve(url)
 
     def find_candidates(self, source: Song) -> list[Song]:
-        related = self.lastfm.get_similar(
-            source.title, source.artist, self.max_candidates
-        )
+        discovery_failed = False
+        try:
+            related = self.lastfm.get_similar(
+                source.title, source.artist, self.max_candidates
+            )
+        except ExternalServiceException:
+            related = []
+            discovery_failed = True
         songs = []
         seen = {source.id}
-        failures = 0
+        failures = int(discovery_failed)
 
         for candidate in related[:self.max_candidates]:
             title = candidate["name"]
@@ -81,6 +87,30 @@ class LiveMusicProvider(MusicDataProvider):
             if song.id not in seen:
                 seen.add(song.id)
                 songs.append(song)
+
+        if self.playlists is not None:
+            try:
+                tracks = self.playlists.get_tracks(source)
+            except (ExternalServiceException, SongNotFoundException):
+                tracks = []
+
+            # Prefer other artists when the playlist contribution is limited.
+            tracks = sorted(
+                tracks,
+                key=lambda track: (
+                    _normal(track["artist"]["name"]) == _normal(source.artist)
+                ),
+            )
+            for track in tracks[:self.max_candidates]:
+                if _identity(track) in seen:
+                    continue
+                try:
+                    song = self.resolver.to_song(track)
+                except (ExternalServiceException, SongNotFoundException):
+                    continue
+                if song.id not in seen:
+                    seen.add(song.id)
+                    songs.append(song)
 
         if failures and not songs:
             raise ExternalServiceException(
