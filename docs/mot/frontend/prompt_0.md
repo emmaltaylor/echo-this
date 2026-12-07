@@ -14,6 +14,9 @@ SRS: https://docs.google.com/document/d/1PPXaw9gsugRwTeAPgpw8xXcRGoXt7AeuCHdgOu1
 Project Description: https://userweb.cs.txstate.edu/~rp31/projDescr5394.htm
 MoT process document: https://canvas.txstate.edu/courses/2744796/files/folder/MoTtutorial?preview=406586521
 Assigned Tasks: file:///C:/Users/emmal/Downloads/Echo%20This%20Task%20Lists%20by%20Person%20(1).pdf
+API findings: file:///C:/Users/emmal/Downloads/Echo%20This%20Music%20API%20Research%20Findings.pdf
+UML diagram: file:///C:/Users/emmal/Downloads/EchoThis_UML_Diagrams.pdf
+Descriptions of UML diagram: file:///C:/Users/emmal/Downloads/UML%20Diagrams%20Descriptions.pdf
 
 ## 1. Domain Background and Theory
 
