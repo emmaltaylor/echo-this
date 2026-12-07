@@ -9,6 +9,12 @@
 - Branch: feature/frontend
 - Development methodology: Module of Thought (MoT)
 
+## Context Documents
+SRS: https://docs.google.com/document/d/1PPXaw9gsugRwTeAPgpw8xXcRGoXt7AeuCHdgOu1aH8U/edit?tab=t.0
+Project Description: https://userweb.cs.txstate.edu/~rp31/projDescr5394.htm
+MoT process document: https://canvas.txstate.edu/courses/2744796/files/folder/MoTtutorial?preview=406586521
+Assigned Tasks: file:///C:/Users/emmal/Downloads/Echo%20This%20Task%20Lists%20by%20Person%20(1).pdf
+
 ## 1. Domain Background and Theory
 
 Echo This is a web-based music recommendation application.
