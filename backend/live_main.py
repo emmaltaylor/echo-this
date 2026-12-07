@@ -17,7 +17,7 @@ from backend.app import create_app
 from backend.url_validator import UrlValidator
 from backend.providers.cached import CachedMusicProvider
 from backend.providers.deezer import DeezerClient
-from backend.providers.lastfm import LastFmClient
+from backend.providers.artist_candidates import DeezerArtistCandidates
 from backend.providers.live import LiveMusicProvider
 from backend.providers.musicbrainz import MusicBrainzClient
 from backend.providers.resolver import DeezerSongResolver
@@ -53,11 +53,6 @@ def create_live_app(env_file=None):
     def setting(name, default=""):
         return os.environ.get(name, config.get(name) or default).strip()
 
-    key = setting("LASTFM_API_KEY")
-    if not key:
-        raise RuntimeError(
-            "Set LASTFM_API_KEY in your project's .env file."
-        )
 
     try:
         limit = int(setting("ECHO_MAX_CANDIDATES", "20"))
@@ -77,7 +72,7 @@ def create_live_app(env_file=None):
         musicbrainz.USER_AGENT = setting(
             "MUSICBRAINZ_USER_AGENT", MusicBrainzClient.USER_AGENT
         )
-        lastfm = LastFmClient(http, key)
+        candidates = DeezerArtistCandidates(deezer)
         deezer_resolver = DeezerSongResolver(deezer, musicbrainz)
         client_id = setting("SPOTIFY_CLIENT_ID")
         client_secret = setting("SPOTIFY_CLIENT_SECRET")
@@ -95,7 +90,7 @@ def create_live_app(env_file=None):
             apple=AppleMusicClient(http), youtube=YouTubeClient(http),
         )
         provider = CachedMusicProvider(
-            LiveMusicProvider(resolver, deezer, lastfm, limit, playlists=DeezerPlaylistLookup(deezer))
+            LiveMusicProvider(resolver, deezer, candidates, limit, playlists=DeezerPlaylistLookup(deezer))
         )
         app = create_app(provider, validator=UrlValidator())
     except Exception:

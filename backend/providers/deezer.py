@@ -161,3 +161,21 @@ class DeezerClient:
                 "Unexpected Deezer playlist tracks"
             )
         return payload
+
+    def get_artist_top(self, artist_id, *, limit=20):
+        """Return a bounded artist-track pool for later match evaluation."""
+        identifier = str(artist_id)
+        if not identifier.isascii() or not identifier.isdigit() or int(identifier) < 1:
+            raise ValueError("artist_id must be a positive integer")
+        if isinstance(limit, bool) or not isinstance(limit, int) or not 1 <= limit <= 80:
+            raise ValueError("limit must be an integer from 1 to 80")
+
+        payload = self._get(
+            f"/artist/{int(identifier)}/top", {"limit": limit}
+        )
+        tracks = payload.get("data")
+        if not isinstance(tracks, list) or any(
+            not isinstance(track, dict) for track in tracks
+        ):
+            raise ExternalServiceException("Unexpected Deezer artist tracks")
+        return tracks[:limit]

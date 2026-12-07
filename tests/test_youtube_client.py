@@ -115,3 +115,22 @@ def test_handles_unicode_title_separator(separator):
         assert YouTubeClient(http).get_metadata(URL)["artist"] == (
             "Michael Jackson"
         )
+
+
+@pytest.mark.parametrize("suffix", [
+    "[Video Oficial]", "(Video Oficial)", "[Vídeo Oficial]", "[Audio Oficial]",
+])
+def test_removes_spanish_presentation_suffixes(suffix):
+    with make_client("Fuerza Regida - EXCESOS " + suffix) as http:
+        result = YouTubeClient(http).get_metadata(URL)
+    assert result["title"] == "EXCESOS"
+    assert result["artist"] == "Fuerza Regida"
+
+
+@pytest.mark.parametrize("version", ["(En Vivo)", "(Remix)"])
+def test_preserves_version_before_spanish_video_label(version):
+    with make_client(
+        f"Fuerza Regida - EXCESOS {version} [Video Oficial]"
+    ) as http:
+        result = YouTubeClient(http).get_metadata(URL)
+    assert result["title"] == f"EXCESOS {version}"

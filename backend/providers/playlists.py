@@ -1,6 +1,10 @@
 """Bounded public-playlist scan with verified recording identities."""
 
 import re
+from collections import OrderedDict
+from copy import deepcopy
+import threading
+import time
 from urllib.parse import urlsplit
 
 from backend.exceptions import SongNotFoundException
@@ -40,17 +44,37 @@ class DeezerPlaylistLookup:
         self.max_playlists = max_playlists
         self.max_pages = max_pages
         self.max_peers = max_peers
+        self._cache = OrderedDict()
+        self._cache_lock = threading.Lock()
 
     def get_peers(self, source):
+        return {_identity(track) for track in self.get_tracks(source)}
+
+    def get_tracks(self, source):
+        key = (source.id, source.title, source.artist, source.external_url)
+        with self._cache_lock:
+            cached = self._cache.get(key)
+            if cached is not None and time.monotonic() < cached[0]:
+                self._cache.move_to_end(key)
+                return deepcopy(cached[1])
+
+            tracks = self._scan_tracks(source)
+            self._cache[key] = (time.monotonic() + 900, deepcopy(tracks))
+            self._cache.move_to_end(key)
+            while len(self._cache) > 128:
+                self._cache.popitem(last=False)
+            return tracks
+
+    def _scan_tracks(self, source):
         try:
             playlists = self.deezer.search_playlists(
                 source.title, self.max_playlists
             )
         except SongNotFoundException:
-            return set()
+            return []
 
         details = {}
-        peers = set()
+        peers = {}
         checked = 0
         source_track_id = (
             urlsplit(source.external_url).path.rstrip("/").split("/")[-1]
@@ -122,11 +146,11 @@ class DeezerPlaylistLookup:
                 if str(raw.get("id")) == reference:
                     continue
                 if checked >= self.max_peers:
-                    return peers
+                    return list(peers.values())
 
                 checked += 1
                 detail = lookup(raw)
                 if detail is not None and _identity(detail) != source.id:
-                    peers.add(_identity(detail))
+                    peers.setdefault(_identity(detail), detail)
 
-        return peers
+        return list(peers.values())

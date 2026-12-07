@@ -70,7 +70,7 @@ class YouTubeClient:
 
         artist, title = (piece.strip() for piece in pieces)
         title = re.sub(
-            r"\s*[\(\[](?:official(?: music)? video|official audio|"
+            r"\s*[\(\[](?:official(?: music)? video|official audio|v[ií]deo oficial|audio oficial|"
             r"lyric video|lyrics|visualizer)[\)\]]\s*$",
             "",
             title,

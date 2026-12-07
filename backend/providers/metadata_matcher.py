@@ -67,7 +67,12 @@ class MetadataCatalogMatcher:
             )
 
         title, artist = metadata["title"], metadata["artist"]
-        candidates = self.deezer.search_tracks(title, artist, limit=10)
+        # Simplify discovery only; full titles remain mandatory below.
+        search_title = re.sub(
+            r"\s*[\(\[](?:(?:feat|ft)\.?|featuring)\s+[^)\]]+[\)\]]\s*$",
+            "", title, flags=re.IGNORECASE,
+        ).strip() or title
+        candidates = self.deezer.search_tracks(search_title, artist, limit=10)
         groups, seen = {}, set()
         incomplete = False
 
@@ -117,7 +122,7 @@ class MetadataCatalogMatcher:
                 if seconds is None:
                     incomplete = True
                     continue
-                if abs(seconds * 1000 - target_duration) > 2000:
+                if abs(seconds * 1000 - target_duration) > 3000:
                     continue
 
             value = track.get("isrc")
